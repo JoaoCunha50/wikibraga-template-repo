@@ -1,0 +1,14 @@
+<noinclude>
+Predefinição auxiliar das infoboxes: escreve o cabeçalho de uma secção (fundo rosa). Pode ser chamada logo a seguir a outra (sem mudar de linha), o que evita espaços em branco na caixa; tem de estar, dentro de uma tabela <code>class="infobox-rb"</code>.
+
+Com o segundo parâmetro, a secção só aparece se esse parâmetro não estiver vazio (útil para não mostrar secções sem linhas).
+
+== Utilização ==
+<pre>
+{{Infobox secção|No SC Braga}}
+{{Infobox secção|Desempenho|{{{jogos|}}}{{{vitorias|}}}}}
+</pre>
+</noinclude><includeonly>{{#if:{{#if:{{{2|x}}}|x}}|<nowiki/>
+{{!}}-
+! colspan="2" class="infobox-seccao" {{!}} {{{1}}}
+}}</includeonly>

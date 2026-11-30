@@ -1,0 +1,23 @@
+<noinclude>
+Navbox com todas as modalidades do SC Braga (as extintas aparecem em itálico). É gerada a partir da tabela Cargo '''Modalidades'''. Colocar no fim das páginas de modalidades.
+
+<pre>
+{{Navbox Modalidades}}
+</pre>
+</noinclude><includeonly>{{Navbox
+|titulo=[[:Categoria:Modalidades do SC Braga|Modalidades do SC Braga]]
+|conteudo={{#cargo_query:tables=Modalidades
+|fields=_pageName
+|where=estado="Ativa"
+|order by=nome
+|format=list
+|delimiter= · 
+|default=Ainda não há modalidades ativas registadas.
+}}{{#ifexpr:{{#cargo_query:tables=Modalidades|fields=COUNT(*)=n|where=estado="Extinta"|format=list|no html}} > 0|&#32;· ''{{#cargo_query:tables=Modalidades
+|fields=_pageName
+|where=estado="Extinta"
+|order by=nome
+|format=list
+|delimiter='' · ''
+}}''}}
+}}</includeonly>

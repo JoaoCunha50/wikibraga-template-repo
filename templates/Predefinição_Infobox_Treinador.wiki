@@ -1,0 +1,105 @@
+<noinclude>
+{{#cargo_declare:_table=Treinadores
+|nome=String
+|fonte_id=String
+|wikidata=String
+|foto=File
+|data_nascimento=Date
+|data_nascimento_texto=String
+|data_falecimento=Date
+|data_falecimento_texto=String
+|nacionalidade=String
+|epocas=List (,) of String
+|jogos=Integer
+|vitorias=Integer
+|empates=Integer
+|derrotas=Integer
+|titulos=List (,) of String
+}}
+Infobox para as páginas de treinadores do SC Braga. Guarda os dados na tabela Cargo '''Treinadores'''.
+
+Uma pessoa que também foi jogador ou presidente usa as duas infoboxes na mesma página.
+
+== Utilização ==
+<pre>
+{{Infobox Treinador
+|nome            = 
+|fonte_id        =
+|wikidata        =
+|foto            = Treinador_Nome_Apelido_Ano.jpg
+|data_nascimento = AAAA-MM-DD
+|data_nascimento_texto =
+|data_falecimento =
+|data_falecimento_texto =
+|nacionalidade   = 
+|epocas          = 2006-07, 2007-08
+|jogos           = 
+|vitorias        = 
+|empates         = 
+|derrotas        = 
+|titulos         = 
+}}
+</pre>
+
+== Parâmetros ==
+{| class="wikitable"
+! Parâmetro !! Tipo !! Obrigatório !! Notas
+|-
+| nome || Texto || Sim ||
+|-
+| foto || Ficheiro || Não || Só o nome do ficheiro
+|-
+| data_nascimento || Data || Não || AAAA, AAAA-MM ou AAAA-MM-DD, só com precisão conhecida e sem qualificadores
+|-
+| data_nascimento_texto || Texto || Não || Apresentação alternativa, com precedência sobre a data; datas qualificadas ou incertas ficam só neste campo
+|-
+| data_falecimento || Data || Não || AAAA, AAAA-MM ou AAAA-MM-DD, sem inventar mês ou dia
+|-
+| data_falecimento_texto || Texto || Não || Apresentação alternativa; por exemplo «falecido (data desconhecida)»
+|-
+| fonte_id || Texto || Não || Identificador técnico da fonte, guardado no Cargo e não apresentado
+|-
+| wikidata || Texto || Não || QID explícito, guardado no Cargo e não apresentado; vazio se desconhecido
+|-
+| nacionalidade || Texto || Não ||
+|-
+| epocas || Lista (,) || Sim || Épocas em que treinou o SC Braga
+|-
+| jogos || Inteiro || Não || Jogos oficiais como treinador do SC Braga
+|-
+| vitorias || Inteiro || Não ||
+|-
+| empates || Inteiro || Não ||
+|-
+| derrotas || Inteiro || Não ||
+|-
+| titulos || Lista (,) || Não ||
+|}
+
+Se houver jogos e vitórias, a infobox mostra também a percentagem de vitórias.
+
+== Categorias automáticas ==
+* Treinadores do SC Braga
+* Manutenção: Treinadores sem foto; Treinadores com dados em falta (épocas em falta; data impossível; números mal escritos)
+</noinclude><includeonly>{{#cargo_store:_table=Treinadores
+|nome={{{nome|{{PAGENAME}}}}}
+|fonte_id={{{fonte_id|}}}
+|wikidata={{{wikidata|}}}
+|foto={{{foto|}}}
+|data_nascimento={{Data válida|{{{data_nascimento|}}}}}
+|data_nascimento_texto={{{data_nascimento_texto|}}}
+|data_falecimento={{Data válida|{{{data_falecimento|}}}}}
+|data_falecimento_texto={{{data_falecimento_texto|}}}
+|nacionalidade={{{nacionalidade|}}}
+|epocas={{{epocas|}}}
+|jogos={{Só algarismos|{{{jogos|}}}}}
+|vitorias={{Só algarismos|{{{vitorias|}}}}}
+|empates={{Só algarismos|{{{empates|}}}}}
+|derrotas={{Só algarismos|{{{derrotas|}}}}}
+|titulos={{{titulos|}}}
+}}{| class="infobox-rb infobox-treinador"
+|-
+! colspan="2" class="infobox-titulo" | {{{nome|{{PAGENAME}}}}}
+|-
+! colspan="2" class="infobox-subtitulo" | Treinador{{Infobox imagem|{{{foto|}}}}}{{Infobox linha|Nascimento|{{#if:{{{data_nascimento_texto|}}}|{{{data_nascimento_texto}}}|{{Data formatada|{{{data_nascimento|}}}}}}}}}{{Infobox linha|Falecimento|{{#if:{{{data_falecimento_texto|}}}|{{{data_falecimento_texto}}}|{{Data formatada|{{{data_falecimento|}}}}}}}}}{{Infobox linha|Nacionalidade|{{{nacionalidade|}}}}}{{Infobox secção|No SC Braga}}{{Infobox linha|Épocas|{{{epocas|}}}}}{{Infobox linha|Jogos|{{{jogos|}}}}}{{Infobox linha|V – E – D|{{#if:{{{vitorias|}}}{{{empates|}}}{{{derrotas|}}}|{{{vitorias|}}} – {{{empates|}}} – {{{derrotas|}}}}}}}{{Infobox linha|% vitórias|{{#if:{{Só algarismos|{{{jogos|}}}}}|{{#if:{{Só algarismos|{{{vitorias|}}}}}|{{#ifexpr:{{{jogos}}} > 0|{{#expr:{{{vitorias}}} / {{{jogos}}} * 100 round 1}}%}}}}}}}}{{Infobox linha|Títulos|{{{titulos|}}}}}
+|}[[Categoria:Treinadores do SC Braga]]{{#if:{{{foto|}}}||[[Categoria:Treinadores sem foto]]}}{{#if:{{{epocas|}}}||[[Categoria:Treinadores com dados em falta]]}}{{#if:{{{data_nascimento|}}}|{{#if:{{Data válida|{{{data_nascimento|}}}}}||[[Categoria:Treinadores com dados em falta]]}}}}{{#if:{{{data_falecimento|}}}|{{#if:{{Data válida|{{{data_falecimento|}}}}}||[[Categoria:Treinadores com dados em falta]]}}}}{{#if:{{{jogos|}}}|{{#if:{{Só algarismos|{{{jogos|}}}}}||[[Categoria:Treinadores com dados em falta]]}}}}{{#if:{{{vitorias|}}}|{{#if:{{Só algarismos|{{{vitorias|}}}}}||[[Categoria:Treinadores com dados em falta]]}}}}{{#if:{{{empates|}}}|{{#if:{{Só algarismos|{{{empates|}}}}}||[[Categoria:Treinadores com dados em falta]]}}}}{{#if:{{{derrotas|}}}|{{#if:{{Só algarismos|{{{derrotas|}}}}}||[[Categoria:Treinadores com dados em falta]]}}}}</includeonly>

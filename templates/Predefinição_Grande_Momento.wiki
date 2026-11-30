@@ -1,0 +1,80 @@
+<noinclude>
+{{#cargo_declare:_table=GrandesMomentos
+|titulo=String
+|data=Date
+|tipo=String
+|modalidade=String
+|epoca=String
+|jogo=Page
+|foto=File
+|resumo=Text
+}}
+Infobox para as páginas de grandes momentos: jogos históricos, conquistas, jogos dramáticos (ex.: descidas de divisão), eleições e galas. Guarda os dados na tabela Cargo '''GrandesMomentos'''.
+
+O '''resumo''' (uma ou duas frases) é o texto mostrado na Homepage e nas Efemérides.
+
+== Utilização ==
+<pre>
+{{Grande Momento
+|titulo     = Conquista da Taça de Portugal 2015-16
+|data       = AAAA-MM-DD
+|tipo       = Conquista
+|modalidade = Futebol
+|epoca      = 2015-16
+|jogo       = AAAA-MM-DD Casa vs Fora
+|foto       = Momento_..._1.jpg
+|resumo     = 
+}}
+</pre>
+
+== Parâmetros ==
+{| class="wikitable"
+! Parâmetro !! Tipo !! Obrigatório !! Notas
+|-
+| titulo || Texto || Sim ||
+|-
+| data || Data || Sim || AAAA-MM-DD (usado nas Efemérides)
+|-
+| tipo || Texto || Sim || Jogo histórico, Conquista, Jogo dramático, Eleição, Gala ou Outro
+|-
+| modalidade || Texto || Não || Futebol por omissão
+|-
+| epoca || Texto || Não || AAAA-AA
+|-
+| jogo || Página || Não || Página do jogo, se o momento for um jogo
+|-
+| foto || Ficheiro || Não || Só o nome do ficheiro
+|-
+| resumo || Texto longo || Sim || Uma ou duas frases
+|}
+
+== Categorias automáticas ==
+* Grandes Momentos
+* Grandes Momentos – Jogos históricos / Conquistas / Jogos dramáticos / Eleições / Galas / Outros
+* Manutenção: Grandes Momentos com dados em falta (falta a data, o tipo ou o resumo; o tipo está fora da lista; data ou época com formato errado)
+</noinclude><includeonly>{{#cargo_store:_table=GrandesMomentos
+|titulo={{{titulo|{{PAGENAME}}}}}
+|data={{Data válida|{{{data|}}}}}
+|tipo={{{tipo|}}}
+|modalidade={{#if:{{{modalidade|}}}|{{{modalidade}}}|Futebol}}
+|epoca={{Época válida|{{{epoca|}}}}}
+|jogo={{{jogo|}}}
+|foto={{{foto|}}}
+|resumo={{{resumo|}}}
+}}{| class="infobox-rb infobox-momento"
+|-
+! colspan="2" class="infobox-titulo" | {{{titulo|{{PAGENAME}}}}}
+|-
+! colspan="2" class="infobox-subtitulo" | {{{tipo|Grande Momento}}}{{Infobox imagem|{{{foto|}}}}}{{Infobox linha|Data|{{Data formatada|{{{data|}}}}}}}{{Infobox linha|Modalidade|{{#if:{{{modalidade|}}}|{{{modalidade}}}|Futebol}}}}{{Infobox linha|Época|{{#if:{{Época válida|{{{epoca|}}}}}|[[{{Navbox Épocas/nome|{{#sub:{{{epoca}}}|0|4}}|{{{modalidade|}}}}}|{{{epoca}}}]]|{{{epoca|}}}}}}}{{Infobox linha|Jogo|{{#if:{{{jogo|}}}|[[{{{jogo}}}]]}}}}{{#if:{{{resumo|}}}|<nowiki/>
+{{!}}-
+{{!}} colspan="2" class="infobox-texto" {{!}} {{{resumo}}}
+}}
+|}[[Categoria:Grandes Momentos]]{{#switch:{{{tipo|}}}
+|Jogo histórico=[[Categoria:Grandes Momentos – Jogos históricos]]
+|Conquista=[[Categoria:Grandes Momentos – Conquistas]]
+|Jogo dramático=[[Categoria:Grandes Momentos – Jogos dramáticos]]
+|Eleição=[[Categoria:Grandes Momentos – Eleições]]
+|Gala=[[Categoria:Grandes Momentos – Galas]]
+|Outro=[[Categoria:Grandes Momentos – Outros]]
+|#default=[[Categoria:Grandes Momentos com dados em falta]]
+}}{{#if:{{Data válida|{{{data|}}}}}|{{#if:{{{resumo|}}}||[[Categoria:Grandes Momentos com dados em falta]]}}|[[Categoria:Grandes Momentos com dados em falta]]}}{{#if:{{{epoca|}}}|{{#if:{{Época válida|{{{epoca|}}}}}||[[Categoria:Grandes Momentos com dados em falta]]}}}}</includeonly>

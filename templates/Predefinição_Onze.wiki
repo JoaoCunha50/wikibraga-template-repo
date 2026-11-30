@@ -1,0 +1,36 @@
+<noinclude>
+{{#cargo_declare:_table=Participacoes
+|jogador=Page
+|numero=Integer
+|capitao=String
+|titular=String
+}}
+Subpredefinição da ficha de jogo: um jogador do SC Braga no onze inicial. Guarda uma linha na tabela Cargo '''Participacoes''' com <code>titular = Sim</code>. O jogo é o nome da página (<code>_pageName</code>).
+
+A tabela '''Participacoes''' também recebe os jogadores que entram, através de [[Predefinição:Participação suplente]], chamada por [[Predefinição:Substituição]] (com <code>titular = Não</code>). O auxiliar associa-se a esta tabela para permitir a sua recriação independente. Onze declara a tabela e continua a ser o seu proprietário.
+
+Usar Onze apenas para titulares e Substituição para entradas efetivas; os suplentes não utilizados não são participações. Cada jogador tem uma só participação por jogo. Para contar presenças em consultas, contar jogos distintos por jogador, nunca somar titulares e substituições como fontes separadas.
+
+== Utilização ==
+<pre>
+== Onze inicial ==
+{{Onze|jogador=João Exemplo|numero=9|capitao=Sim}}
+{{Onze|jogador=Rui Teste|numero=8}}
+</pre>
+
+== Parâmetros ==
+{| class="wikitable"
+! Parâmetro !! Tipo !! Obrigatório !! Notas
+|-
+| jogador || Página || Sim || Nome exato da página do jogador; sem jogador, a linha não é guardada
+|-
+| numero || Inteiro || Não || Número da camisola
+|-
+| capitao || Sim/Não || Não || Vazio = Não
+|}
+</noinclude><includeonly>{{#if:{{{jogador|}}}|{{#cargo_store:_table=Participacoes
+|jogador={{{jogador}}}
+|numero={{Só algarismos|{{{numero|}}}}}
+|capitao={{#ifeq:{{{capitao|}}}|Sim|Sim|Não}}
+|titular=Sim
+}}}}<div class="ficha-linha ficha-onze"><span class="ficha-numero">{{{numero|}}}</span> {{#if:{{{jogador|}}}|[[{{{jogador}}}]]|<span class="error">jogador em falta</span>[[Categoria:Fichas de jogo com erros]]}}{{#ifeq:{{{capitao|}}}|Sim|&#32;(C)}}</div>{{#if:{{{numero|}}}|{{#if:{{Só algarismos|{{{numero|}}}}}||[[Categoria:Fichas de jogo com erros]]}}}}</includeonly>

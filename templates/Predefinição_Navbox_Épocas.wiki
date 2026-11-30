@@ -1,0 +1,17 @@
+<noinclude>
+Navegação entre épocas: mostra ligações para a época anterior e a seguinte (só as que já existem na wiki). Já é incluída automaticamente pela [[Predefinição:Infobox Época]].
+
+== Utilização ==
+<pre>
+{{Navbox Épocas|epoca=1985-86|modalidade=Futebol}}
+</pre>
+Na modalidade Futebol (ou vazia) as páginas são «Época AAAA-AA»; nas outras, «Época AAAA-AA (Modalidade)».
+</noinclude><includeonly>
+{| class="navbox-rb"
+|-
+! colspan="3" class="navbox-titulo" | Épocas {{#switch:{{{modalidade|}}}|Futebol|=de futebol|#default=de {{{modalidade}}}}} do SC Braga
+|-
+| style="width:33%; text-align:left;" | {{#ifexist:{{Navbox Épocas/nome|{{#expr:{{#sub:{{{epoca}}}|0|4}}-1}}|{{{modalidade|}}}}}|← [[{{Navbox Épocas/nome|{{#expr:{{#sub:{{{epoca}}}|0|4}}-1}}|{{{modalidade|}}}}}]]}}
+| style="width:34%;" | '''Época {{{epoca}}}'''<br /><small>[[:Categoria:Épocas de {{#if:{{{modalidade|}}}|{{{modalidade}}}|Futebol}}|Todas as épocas]]</small>
+| style="width:33%; text-align:right;" | {{#ifexist:{{Navbox Épocas/nome|{{#expr:{{#sub:{{{epoca}}}|0|4}}+1}}|{{{modalidade|}}}}}|[[{{Navbox Épocas/nome|{{#expr:{{#sub:{{{epoca}}}|0|4}}+1}}|{{{modalidade|}}}}}]] →}}
+|}</includeonly>

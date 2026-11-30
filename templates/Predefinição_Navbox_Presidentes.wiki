@@ -1,0 +1,18 @@
+<noinclude>
+Navbox com todos os presidentes do SC Braga, por ordem do início do mandato. É gerada a partir da tabela Cargo '''Presidentes''', por isso não é preciso atualizá-la à mão. Colocar no fim das páginas de presidentes.
+
+<pre>
+{{Navbox Presidentes}}
+</pre>
+</noinclude><includeonly>{{Navbox
+|titulo=[[:Categoria:Presidentes do SC Braga|Presidentes do SC Braga]]
+|conteudo={{#cargo_query:tables=Presidentes
+|fields=_pageName
+|group by=_pageName
+|order by=MIN(inicio_mandato)
+|limit=200
+|format=list
+|delimiter= · 
+|default=Ainda não há presidentes registados.
+}}
+}}</includeonly>

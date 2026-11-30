@@ -1,0 +1,33 @@
+<noinclude>
+{{#cargo_declare:_table=Substituicoes
+|sai=Page
+|entra=Page
+|minuto=String
+|ordinal=Integer
+}}
+Subpredefinição da ficha de jogo: uma substituição do SC Braga. Guarda uma linha na tabela Cargo '''Substituicoes''' e chama [[Predefinição:Participação suplente]] para acrescentar quem entra à tabela '''Participacoes''' (com <code>titular = Não</code>). O auxiliar está associado a Participacoes, permitindo recriar cada tabela independentemente; dois stores neste template não garantiriam essa associação.
+
+== Utilização ==
+<pre>
+== Substituições ==
+{{Substituição|sai=Rui Teste|entra=Marco Fictício|minuto=90+2|ordinal=1}}
+</pre>
+
+== Parâmetros ==
+{| class="wikitable"
+! Parâmetro !! Tipo !! Obrigatório !! Notas
+|-
+| sai || Página || Sim || Jogador que sai
+|-
+| entra || Página || Sim || Jogador que entra
+|-
+| minuto || Texto || Não || Notação original, incluindo 90+2, 1p, 2p; vazio = desconhecido
+|-
+| ordinal || Inteiro || Não || Ordem técnica da ocorrência na ficha; conserva substituições repetidas e não é apresentado
+|}
+</noinclude><includeonly>{{#if:{{{sai|}}}{{{entra|}}}|{{#cargo_store:_table=Substituicoes
+|sai={{{sai|}}}
+|entra={{{entra|}}}
+|minuto={{{minuto|}}}
+|ordinal={{Só algarismos|{{{ordinal|}}}}}
+}}}}{{Participação suplente|jogador={{{entra|}}}}}<div class="ficha-linha ficha-substituicao"><span class="ficha-minuto">{{{minuto|}}}</span> <span style="color:#14866d;" title="Entra">▲</span> {{#if:{{{entra|}}}|[[{{{entra}}}]]|<span class="error">entra em falta</span>}} <span style="color:#b3121f;" title="Sai">▼</span> {{#if:{{{sai|}}}|[[{{{sai}}}]]|<span class="error">sai em falta</span>}}</div>{{#if:{{{sai|}}}|{{#if:{{{entra|}}}||[[Categoria:Fichas de jogo com erros]]}}|[[Categoria:Fichas de jogo com erros]]}}{{#if:{{{ordinal|}}}|{{#if:{{Só algarismos|{{{ordinal|}}}}}||[[Categoria:Fichas de jogo com erros]]}}}}</includeonly>

@@ -1,0 +1,71 @@
+<noinclude>
+{{#cargo_declare:_table=Presidentes
+|nome=String
+|foto=File
+|data_nascimento=Date
+|inicio_mandato=Date
+|fim_mandato=Date
+|titulos=List (,) of String
+}}
+Infobox para as páginas de presidentes do SC Braga. Guarda os dados na tabela Cargo '''Presidentes''', '''uma linha por mandato'''.
+
+Se a mesma pessoa teve mandatos separados, usa-se a predefinição uma vez por mandato. Para aparecer só uma caixa, as chamadas a partir da segunda levam <code>caixa = Não</code> (guardam os dados, mas não desenham a infobox) e a primeira lista os mandatos todos em <code>mandatos</code> (texto livre, só para mostrar).
+
+== Utilização ==
+<pre>
+{{Infobox Presidente
+|nome           = 
+|foto           = Presidente_Nome_Apelido_Ano.jpg
+|data_nascimento = AAAA-MM-DD
+|inicio_mandato = AAAA-MM-DD
+|fim_mandato    = AAAA-MM-DD
+|titulos        = 
+}}
+</pre>
+
+Pessoa com dois mandatos:
+<pre>
+{{Infobox Presidente|nome=Nome|inicio_mandato=1980-06-01|fim_mandato=1984-06-01|mandatos=1980–1984, 1990–1995}}
+{{Infobox Presidente|nome=Nome|inicio_mandato=1990-06-01|fim_mandato=1995-06-01|caixa=Não}}
+</pre>
+
+== Parâmetros ==
+{| class="wikitable"
+! Parâmetro !! Tipo !! Obrigatório !! Notas
+|-
+| nome || Texto || Sim ||
+|-
+| foto || Ficheiro || Não || Só o nome do ficheiro
+|-
+| data_nascimento || Data || Não || AAAA-MM-DD
+|-
+| inicio_mandato || Data || Sim || Data da eleição ou da tomada de posse
+|-
+| fim_mandato || Data || Não || Vazio = presidente atual
+|-
+| titulos || Lista (,) || Não || Títulos ganhos durante o mandato
+|-
+| caixa || Sim/Não || Não || Não = só guarda os dados (mandatos seguintes)
+|-
+| mandatos || Texto || Não || Só para mostrar, quando há vários mandatos
+|}
+
+== Categorias automáticas ==
+* Presidentes do SC Braga
+* Manutenção: Presidentes sem início de mandato (em falta ou com data impossível); Presidentes com dados inválidos (outras datas impossíveis)
+</noinclude><includeonly>{{#cargo_store:_table=Presidentes
+|nome={{{nome|{{PAGENAME}}}}}
+|foto={{{foto|}}}
+|data_nascimento={{Data válida|{{{data_nascimento|}}}}}
+|inicio_mandato={{Data válida|{{{inicio_mandato|}}}}}
+|fim_mandato={{Data válida|{{{fim_mandato|}}}}}
+|titulos={{{titulos|}}}
+}}{{#ifeq:{{{caixa|}}}|Não||{{Infobox Presidente/caixa
+|nome={{{nome|{{PAGENAME}}}}}
+|foto={{{foto|}}}
+|data_nascimento={{Data válida|{{{data_nascimento|}}}}}
+|inicio_mandato={{Data válida|{{{inicio_mandato|}}}}}
+|fim_mandato={{Data válida|{{{fim_mandato|}}}}}
+|mandatos={{{mandatos|}}}
+|titulos={{{titulos|}}}
+}}}}[[Categoria:Presidentes do SC Braga]]{{#if:{{Data válida|{{{inicio_mandato|}}}}}||[[Categoria:Presidentes sem início de mandato]]}}{{#if:{{{data_nascimento|}}}|{{#if:{{Data válida|{{{data_nascimento|}}}}}||[[Categoria:Presidentes com dados inválidos]]}}}}{{#if:{{{fim_mandato|}}}|{{#if:{{Data válida|{{{fim_mandato|}}}}}||[[Categoria:Presidentes com dados inválidos]]}}}}</includeonly>

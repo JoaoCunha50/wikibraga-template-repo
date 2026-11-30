@@ -1,0 +1,15 @@
+<noinclude>
+Escreve uma data por extenso, em português.
+
+{| class="wikitable"
+! Entrada !! Resultado
+|-
+| <code><nowiki>{{Data formatada|1985-10-09}}</nowiki></code> || {{Data formatada|1985-10-09}}
+|-
+| <code><nowiki>{{Data formatada|1985-10}}</nowiki></code> || {{Data formatada|1985-10}}
+|-
+| <code><nowiki>{{Data formatada|1972}}</nowiki></code> || {{Data formatada|1972}}
+|}
+
+Aceita datas completas (AAAA-MM-DD), só ano e mês (AAAA-MM) ou só o ano (AAAA), como definido nas regras de formato. Se a data estiver vazia, não escreve nada. Uma data inválida aparece tal como foi escrita.
+</noinclude><includeonly>{{#if:{{{1|}}}|{{#if:{{Data válida|{{{1}}}}}|{{#switch:{{#len:{{{1}}}}}|4={{{1}}}|7={{#time:F \d\e Y|{{{1}}}-01}}|#default={{#time:j \d\e F \d\e Y|{{{1}}}}}}}|{{{1}}}}}}}</includeonly>

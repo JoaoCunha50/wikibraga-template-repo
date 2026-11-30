@@ -1,0 +1,55 @@
+<noinclude>
+{{#cargo_declare:_table=EstatisticasJogador
+|epoca=String
+|competicao=String
+|jogos=Integer
+|golos=Integer
+|amarelos=Integer
+|vermelhos=Integer
+}}
+Uma linha de estatísticas do jogador, por época e competição ou grupo. Guarda os dados na tabela Cargo '''EstatisticasJogador'''. O jogador é o nome da página (<code>_pageName</code>).
+
+Uma <code>epoca</code> vazia significa o agregado de '''Carreira''', nunca uma época desconhecida. Os totais de carreira não são repetidos por época. <code>competicao=Total</code> conserva o total declarado: não se soma aos componentes. As listas da época consultam exclusivamente este Total; golos de fichas de jogo continuam separados.
+
+As linhas ficam entre [[Predefinição:Estatísticas início]] e [[Predefinição:Estatísticas fim]], que abrem e fecham a tabela.
+
+== Utilização ==
+<pre>
+== Estatísticas ==
+{{Estatísticas início}}
+{{Estatística Jogador|epoca=1990-91|competicao=I Divisão|jogos=30|golos=12|amarelos=3}}
+{{Estatística Jogador|epoca=1990-91|competicao=Taça de Portugal|jogos=4|golos=2}}
+{{Estatística Jogador|epoca=1990-91|competicao=Total|jogos=34|golos=14}}
+{{Estatística Jogador|competicao=CN1+CN2|jogos=250|golos=80}}
+{{Estatísticas fim}}
+</pre>
+
+== Parâmetros ==
+{| class="wikitable"
+! Parâmetro !! Tipo !! Obrigatório !! Notas
+|-
+| epoca || Texto || Não || AAAA-AA; vazio = agregado de Carreira
+|-
+| competicao || Texto || Sim || Competições de [[Predefinição:Competição válida]] ou CN1+CN2, TP+CP, TL+TFPF, UEFA, ST, TC12, Total
+|-
+| jogos || Inteiro || Não || Vazio = sem dados; 0 = nenhum jogo
+|-
+| golos || Inteiro || Não || Vazio = sem dados; 0 = não marcou
+|-
+| amarelos || Inteiro || Não ||
+|-
+| vermelhos || Inteiro || Não ||
+|}
+
+== Categorias automáticas ==
+* Manutenção: Estatísticas com dados em falta (época fornecida inválida; competição em falta ou inválida; números fornecidos mal escritos)
+</noinclude><includeonly>{{#cargo_store:_table=EstatisticasJogador
+|epoca={{Época válida|{{{epoca|}}}}}
+|competicao={{{competicao|}}}
+|jogos={{Só algarismos|{{{jogos|}}}}}
+|golos={{Só algarismos|{{{golos|}}}}}
+|amarelos={{Só algarismos|{{{amarelos|}}}}}
+|vermelhos={{Só algarismos|{{{vermelhos|}}}}}
+}}
+|-
+| {{#if:{{{epoca|}}}|{{#if:{{Época válida|{{{epoca}}}}}|[[Época {{{epoca}}}|{{{epoca}}}]]|{{{epoca}}}}}|Carreira}} || style="text-align:left;" | {{{competicao|}}} || {{{jogos|}}} || {{{golos|}}} || {{{amarelos|}}} || {{{vermelhos|}}}{{#if:{{{epoca|}}}|{{#if:{{Época válida|{{{epoca}}}}}||[[Categoria:Estatísticas com dados em falta]]}}}}{{#if:{{Competição válida|{{{competicao|}}}|estatistica=Sim}}||[[Categoria:Estatísticas com dados em falta]]}}{{#if:{{{jogos|}}}|{{#if:{{Só algarismos|{{{jogos|}}}}}||[[Categoria:Estatísticas com dados em falta]]}}}}{{#if:{{{golos|}}}|{{#if:{{Só algarismos|{{{golos|}}}}}||[[Categoria:Estatísticas com dados em falta]]}}}}{{#if:{{{amarelos|}}}|{{#if:{{Só algarismos|{{{amarelos|}}}}}||[[Categoria:Estatísticas com dados em falta]]}}}}{{#if:{{{vermelhos|}}}|{{#if:{{Só algarismos|{{{vermelhos|}}}}}||[[Categoria:Estatísticas com dados em falta]]}}}}</includeonly>

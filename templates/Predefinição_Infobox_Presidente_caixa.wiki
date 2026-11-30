@@ -1,0 +1,9 @@
+<noinclude>
+Subpredefinição da [[Predefinição:Infobox Presidente]]: desenha a caixa (não guarda dados). Não usar diretamente.
+</noinclude><includeonly>
+{| class="infobox-rb infobox-presidente"
+|-
+! colspan="2" class="infobox-titulo" | {{{nome}}}
+|-
+! colspan="2" class="infobox-subtitulo" | Presidente do SC Braga{{Infobox imagem|{{{foto|}}}}}{{Infobox linha|Nascimento|{{Data formatada|{{{data_nascimento|}}}}}}}{{Infobox secção|No SC Braga}}{{Infobox linha|Mandato|{{#if:{{{mandatos|}}}||{{#if:{{{inicio_mandato|}}}|{{Data formatada|{{{inicio_mandato}}}}} – {{#if:{{{fim_mandato|}}}|{{Data formatada|{{{fim_mandato}}}}}|presente}}}}}}}}{{Infobox linha|Mandatos|{{{mandatos|}}}}}{{Infobox linha|Títulos|{{{titulos|}}}}}
+|}</includeonly>

@@ -1,0 +1,21 @@
+<noinclude>
+Predefinição auxiliar das infoboxes: escreve uma linha «rótulo | valor» '''só se o valor não estiver vazio'''. Pode ser chamada logo a seguir a outra (sem mudar de linha), o que evita espaços em branco na caixa; tem de estar, dentro de uma tabela <code>class="infobox-rb"</code>.
+
+== Utilização ==
+<pre>
+{{Infobox linha|Nacionalidade|{{{nacionalidade|}}}}}
+</pre>
+
+== Parâmetros ==
+{| class="wikitable"
+! Parâmetro !! Notas
+|-
+| 1 || Rótulo (coluna da esquerda)
+|-
+| 2 || Valor; se estiver vazio, a linha não aparece
+|}
+</noinclude><includeonly>{{#if:{{{2|}}}|<nowiki/>
+{{!}}-
+! class="infobox-rotulo" {{!}} {{{1}}}
+{{!}} class="infobox-valor" {{!}} {{{2}}}
+}}</includeonly>

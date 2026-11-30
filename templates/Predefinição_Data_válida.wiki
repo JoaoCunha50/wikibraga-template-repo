@@ -1,0 +1,23 @@
+<noinclude>
+Validação de datas: devolve a data se estiver no formato AAAA-MM-DD, AAAA-MM ou AAAA e existir mesmo no calendário; caso contrário, não devolve nada. Sem esta validação, o Cargo transforma 1970-02-31 em 1970-03-03 sem avisar.
+
+{| class="wikitable"
+! Entrada !! Resultado
+|-
+| <code>1985-10-09</code> || {{Data válida|1985-10-09}}
+|-
+| <code>1985-10</code> || {{Data válida|1985-10}}
+|-
+| <code>1972</code> || {{Data válida|1972}}
+|-
+| <code>1970-02-31</code> || {{Data válida|1970-02-31}}
+|-
+| <code>1990-13-45</code> || {{Data válida|1990-13-45}}
+|-
+| <code>09/10/1985</code> || {{Data válida|09/10/1985}}
+|}
+</noinclude><includeonly>{{#switch:{{#len:{{{1|}}}}}
+|4={{Só algarismos|{{{1}}}}}
+|7={{#iferror:{{#time:Y-m|{{{1}}}-01}}||{{#ifeq:{{#time:Y-m|{{{1}}}-01}}|{{{1}}}|{{{1}}}}}}}
+|10={{#iferror:{{#time:Y-m-d|{{{1}}}}}||{{#ifeq:{{#time:Y-m-d|{{{1}}}}}|{{{1}}}|{{{1}}}}}}}
+}}</includeonly>

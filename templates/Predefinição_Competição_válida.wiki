@@ -1,0 +1,7 @@
+<noinclude>
+Validação de competições: devolve a competição se pertencer à lista fechada; caso contrário, não devolve nada. Com <code>estatistica=Sim</code>, aceita também os grupos estatísticos e Total. Estes grupos não são competições de jogos.
+
+Competições válidas: I Divisão, II Divisão, Campeonato de Portugal, Taça de Portugal, Taça da Liga, Taça Federação Portuguesa de Futebol, Torneio de Competência I/II Divisão, Supertaça, Liga dos Campeões, Liga Europa, Liga Conferência, Taça UEFA, Taça das Taças, Taça Intertoto, Particular.
+
+Grupos apenas estatísticos: CN1+CN2, TP+CP, TL+TFPF, UEFA, ST, TC12 e Total.
+</noinclude><includeonly>{{#switch:{{{1|}}}|I Divisão|II Divisão|Campeonato de Portugal|Taça de Portugal|Taça da Liga|Taça Federação Portuguesa de Futebol|Torneio de Competência I/II Divisão|Supertaça|Liga dos Campeões|Liga Europa|Liga Conferência|Taça UEFA|Taça das Taças|Taça Intertoto|Particular={{{1}}}|#default={{#ifeq:{{{estatistica|}}}|Sim|{{#switch:{{{1|}}}|CN1+CN2|TP+CP|TL+TFPF|UEFA|ST|TC12|Total={{{1}}}}}}}}}</includeonly>

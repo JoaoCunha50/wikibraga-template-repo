@@ -1,0 +1,149 @@
+<noinclude>
+{{#cargo_declare:_table=Jogadores
+|nome=String
+|fonte_id=String
+|wikidata=String
+|foto=File
+|data_nascimento=Date
+|data_nascimento_texto=String
+|data_falecimento=Date
+|data_falecimento_texto=String
+|local_nascimento=String
+|nacionalidade=String
+|posicao=String
+|epocas=List (,) of String
+|jogos=Integer
+|golos=Integer
+|titulos=List (,) of String
+|clubes=List (,) of String
+}}
+Infobox para as páginas de jogadores do SC Braga. Guarda os dados na tabela Cargo '''Jogadores'''.
+
+== Utilização ==
+<pre>
+{{Infobox Jogador
+|nome             = 
+|fonte_id         =
+|wikidata         =
+|foto             = 
+|data_nascimento  = AAAA-MM-DD
+|data_nascimento_texto =
+|data_falecimento =
+|data_falecimento_texto =
+|local_nascimento = 
+|nacionalidade    = 
+|posicao          = Guarda-redes / Defesa / Médio / Avançado
+|epocas           = 1995-96, 1996-97
+|jogos            = 
+|golos            = 
+|titulos          = Taça de Portugal 2015-16
+|clubes           = Clube A, SC Braga, Clube B
+}}
+</pre>
+
+== Parâmetros ==
+{| class="wikitable"
+! Parâmetro !! Tipo !! Obrigatório !! Notas
+|-
+| nome || Texto || Sim || Nome pelo qual o jogador é conhecido
+|-
+| foto || Ficheiro || Não || Só o nome do ficheiro, sem "Ficheiro:"
+|-
+| data_nascimento || Data || Não || AAAA, AAAA-MM ou AAAA-MM-DD, só com precisão conhecida e sem qualificadores
+|-
+| data_nascimento_texto || Texto || Não || Apresentação alternativa, com precedência sobre a data; datas qualificadas ou incertas ficam só neste campo
+|-
+| data_falecimento || Data || Não || AAAA, AAAA-MM ou AAAA-MM-DD, sem inventar mês ou dia
+|-
+| data_falecimento_texto || Texto || Não || Apresentação alternativa; por exemplo «falecido (data desconhecida)»
+|-
+| fonte_id || Texto || Não || Identificador técnico da fonte, guardado no Cargo e não apresentado
+|-
+| wikidata || Texto || Não || QID explícito, guardado no Cargo e não apresentado; vazio se desconhecido
+|-
+| local_nascimento || Texto || Não ||
+|-
+| nacionalidade || Texto || Não ||
+|-
+| posicao || Texto || Sim || Guarda-redes, Defesa, Médio ou Avançado
+|-
+| epocas || Lista (,) || Sim || Épocas no SC Braga, separadas por vírgula
+|-
+| jogos || Inteiro || Não || Total de jogos oficiais pelo SC Braga
+|-
+| golos || Inteiro || Não || Total de golos oficiais pelo SC Braga
+|-
+| titulos || Lista (,) || Não || Títulos conquistados no clube
+|-
+| clubes || Lista (,) || Não || Percurso, por ordem cronológica
+|}
+
+== Categorias automáticas ==
+* Jogadores do SC Braga; Guarda-redes / Defesas / Médios / Avançados do SC Braga
+* Manutenção: Jogadores sem foto; Jogadores com dados inválidos (posição fora da lista; épocas em falta; data impossível; jogos ou golos que não sejam números)
+
+== Página do jogador ==
+A predefinição desenha o topo da página (foto, nome, números do clube e separadores) e a ficha lateral. O resto (biografia, marcas, momentos da carreira, jogos marcantes, estatísticas, galeria e última edição) é montado automaticamente a partir das fichas de jogo.
+
+O texto escrito na página, depois da predefinição, aparece como '''Biografia'''. As linhas «Nome completo na fonte», «Primeira proveniência registada» e «Estreia indicada na fonte» são usadas na ficha e nos clubes, e não aparecem na biografia. A tabela «Estatísticas declaradas» passa para o separador '''Carreira'''.
+
+Parâmetros opcionais, só para apresentação (não ficam guardados no Cargo):
+{| class="wikitable"
+! Parâmetro !! Notas
+|-
+| descricao || Frase por baixo do nome; sem ela, é escrita automaticamente
+|-
+| destaques || Etiquetas por baixo da frase, separadas por vírgulas (ex.: Internacional A por Portugal, Lenda do clube)
+|-
+| nome_completo || Nome completo na ficha (sem ele, usa-se o «Nome completo na fonte» do texto)
+|-
+| numero || Número da camisola; aparece em grande no fundo do topo
+|-
+| pe || Pé preferido
+|-
+| contrato || Fim do contrato (ex.: Até 2028)
+|-
+| capitao || Qualquer valor (ex.: sim) mostra o selo «Capitão» na foto
+|}
+</noinclude><includeonly>{{#cargo_store:_table=Jogadores
+|nome={{{nome|{{PAGENAME}}}}}
+|fonte_id={{{fonte_id|}}}
+|wikidata={{{wikidata|}}}
+|foto={{{foto|}}}
+|data_nascimento={{Data válida|{{{data_nascimento|}}}}}
+|data_nascimento_texto={{{data_nascimento_texto|}}}
+|data_falecimento={{Data válida|{{{data_falecimento|}}}}}
+|data_falecimento_texto={{{data_falecimento_texto|}}}
+|local_nascimento={{{local_nascimento|}}}
+|nacionalidade={{{nacionalidade|}}}
+|posicao={{{posicao|}}}
+|epocas={{{epocas|}}}
+|jogos={{Só algarismos|{{{jogos|}}}}}
+|golos={{Só algarismos|{{{golos|}}}}}
+|titulos={{{titulos|}}}
+|clubes={{{clubes|}}}
+}}<div class="rb-jog" data-nome="{{{nome|{{PAGENAME}}}}}" data-posicao="{{{posicao|}}}" data-epocas="{{{epocas|}}}" data-titulos="{{{titulos|}}}" data-clubes="{{{clubes|}}}" data-jogos="{{Só algarismos|{{{jogos|}}}}}" data-golos="{{Só algarismos|{{{golos|}}}}}" data-foto="{{{foto|}}}" data-falecido="{{#if:{{{data_falecimento|}}}{{{data_falecimento_texto|}}}|sim}}">
+<div class="rb-jog-hero">{{#if:{{{numero|}}}|<div class="rb-jog-hero__numero" aria-hidden="true">{{{numero}}}</div>}}
+<div class="rb-jog-hero__conteudo">
+<div class="rb-jog-hero__foto">{{#if:{{{foto|}}}|[[Ficheiro:{{{foto}}}|400px|link=|alt={{{nome|{{PAGENAME}}}}}]]|<span class="rb-jog-hero__sem-foto" aria-hidden="true"></span>}}{{#if:{{{capitao|}}}|<span class="rb-jog-hero__selo">Capitão</span>}}</div>
+<div class="rb-jog-hero__texto">
+<div class="rb-jog-hero__nome">{{{nome|{{PAGENAME}}}}}</div>
+<div class="rb-jog-hero__descricao">{{{descricao|}}}</div>
+<div class="rb-jog-hero__etiquetas">{{#if:{{{nacionalidade|}}}|<span class="rb-jog-etiqueta">{{{nacionalidade}}}</span>}}{{#if:{{{destaques|}}}|<span class="rb-jog-etiqueta rb-jog-etiqueta--lista">{{{destaques}}}</span>}}</div>
+</div>
+</div>
+</div>
+<div class="rb-jog-numeros">
+<div class="rb-jog-numeros__item"><span class="rb-jog-numeros__valor">{{#if:{{Só algarismos|{{{jogos|}}}}}|{{{jogos}}}|—}}</span><span class="rb-jog-numeros__nome">Jogos pelo clube</span></div>
+<div class="rb-jog-numeros__item"><span class="rb-jog-numeros__valor">{{#if:{{Só algarismos|{{{golos|}}}}}|{{{golos}}}|—}}</span><span class="rb-jog-numeros__nome">Golos pelo clube</span></div>
+<div class="rb-jog-numeros__item" data-numero="titulos"><span class="rb-jog-numeros__valor">—</span><span class="rb-jog-numeros__nome">Títulos conquistados</span></div>
+<div class="rb-jog-numeros__item" data-numero="epocas"><span class="rb-jog-numeros__valor">—</span><span class="rb-jog-numeros__nome">Épocas de Guerreiro</span></div>
+<div class="rb-jog-numeros__item" data-numero="melhor-epoca"><span class="rb-jog-numeros__valor">—</span><span class="rb-jog-numeros__nome">Golos · melhor época</span></div>
+</div>
+<div class="rb-jog-lateral">
+<div class="rb-jog-cartao rb-jog-ficha">
+<div class="rb-pp-rotulo">Ficha do jogador</div>
+{{#if:{{{nome_completo|}}}|<div class="rb-jog-ficha__linha"><span>Nome</span><span>{{{nome_completo}}}</span></div>}}{{#if:{{{data_nascimento_texto|}}}{{{data_nascimento|}}}|<div class="rb-jog-ficha__linha"><span>Nascimento</span><span>{{#if:{{{data_nascimento_texto|}}}|{{{data_nascimento_texto}}}|{{Data formatada|{{{data_nascimento|}}}}}}}{{#if:{{{data_falecimento|}}}{{{data_falecimento_texto|}}}||{{#ifeq:{{#time:Y-m-d|{{{data_nascimento|}}}}}|{{{data_nascimento|}}}|&#32;({{#expr:{{CURRENTYEAR}}-{{#time:Y|{{{data_nascimento|}}}}}-({{#time:md}}<{{#time:md|{{{data_nascimento|}}}}})}} anos)}}}}{{#if:{{{local_nascimento|}}}|<small>{{{local_nascimento}}}</small>}}</span></div>}}{{#if:{{{data_falecimento_texto|}}}{{{data_falecimento|}}}|<div class="rb-jog-ficha__linha"><span>Falecimento</span><span>{{#if:{{{data_falecimento_texto|}}}|{{{data_falecimento_texto}}}|{{Data formatada|{{{data_falecimento|}}}}}}}</span></div>}}{{#if:{{{nacionalidade|}}}|<div class="rb-jog-ficha__linha"><span>Nacionalidade</span><span>{{{nacionalidade}}}</span></div>}}{{#if:{{{posicao|}}}|<div class="rb-jog-ficha__linha"><span>Posição</span><span>{{{posicao}}}</span></div>}}{{#if:{{{numero|}}}|<div class="rb-jog-ficha__linha"><span>Número</span><span>{{{numero}}}</span></div>}}{{#if:{{{pe|}}}|<div class="rb-jog-ficha__linha"><span>Pé</span><span>{{{pe}}}</span></div>}}{{#if:{{{epocas|}}}|<div class="rb-jog-ficha__linha" data-linha="no-clube"><span>No clube</span><span>{{{epocas}}}</span></div>}}{{#if:{{{contrato|}}}|<div class="rb-jog-ficha__linha"><span>Contrato</span><span>{{{contrato}}}</span></div>}}{{#if:{{{capitao|}}}|<div class="rb-jog-ficha__linha"><span>Capitão</span><span>Sim</span></div>}}
+</div>
+</div>
+</div>[[Categoria:Jogadores do SC Braga]]{{#switch:{{{posicao|}}}|Guarda-redes=[[Categoria:Guarda-redes do SC Braga]]|Defesa=[[Categoria:Defesas do SC Braga]]|Médio=[[Categoria:Médios do SC Braga]]|Avançado=[[Categoria:Avançados do SC Braga]]}}{{#if:{{{foto|}}}||[[Categoria:Jogadores sem foto]]}}{{#switch:{{{posicao|}}}|Guarda-redes|Defesa|Médio|Avançado=|#default=[[Categoria:Jogadores com dados inválidos]]}}{{#if:{{{data_nascimento|}}}|{{#if:{{Data válida|{{{data_nascimento|}}}}}||[[Categoria:Jogadores com dados inválidos]]}}}}{{#if:{{{data_falecimento|}}}|{{#if:{{Data válida|{{{data_falecimento|}}}}}||[[Categoria:Jogadores com dados inválidos]]}}}}{{#if:{{{epocas|}}}||[[Categoria:Jogadores com dados inválidos]]}}{{#if:{{{jogos|}}}|{{#if:{{Só algarismos|{{{jogos|}}}}}||[[Categoria:Jogadores com dados inválidos]]}}}}{{#if:{{{golos|}}}|{{#if:{{Só algarismos|{{{golos|}}}}}||[[Categoria:Jogadores com dados inválidos]]}}}}</includeonly>

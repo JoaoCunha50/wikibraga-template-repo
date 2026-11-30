@@ -1,0 +1,7 @@
+<noinclude>
+Transforma uma lista separada por vírgulas numa lista de ligações.
+
+<code><nowiki>{{Ligar lista|João Exemplo, Rui Teste}}</nowiki></code> → {{Ligar lista|João Exemplo, Rui Teste}}
+
+Usada nos campos do tipo <code>List (,) of Page</code> (por exemplo, os treinadores da Infobox Época). Se a lista estiver vazia, não escreve nada.
+</noinclude><includeonly>{{#if:{{{1|}}}|[[{{#replace:{{{1}}}|,|{{Ligar lista/separador}}}}]]}}</includeonly>

@@ -1,0 +1,9 @@
+<noinclude>
+Linha «Total» de uma época nas estatísticas do jogador. É o mesmo que <code><nowiki>{{Estatística Jogador|epoca=…|competicao=Total|…}}</nowiki></code>; existe para o [[Form:Jogador]] ter um bloco próprio para os totais. O plantel, a melhor época e as listas da época leem só as linhas «Total».
+
+Vai entre [[Predefinição:Estatísticas início]] e [[Predefinição:Estatísticas fim]].
+<pre>
+{{Total da época|epoca=2025-26|jogos=34|golos=12|amarelos=3}}
+</pre>
+</noinclude><includeonly>{{Estatística Jogador|epoca={{{epoca|}}}|competicao=Total|jogos={{{jogos|}}}|golos={{{golos|}}}|amarelos={{{amarelos|}}}|vermelhos={{{vermelhos|}}}}}</includeonly>
+

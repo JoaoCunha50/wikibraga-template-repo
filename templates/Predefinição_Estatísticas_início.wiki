@@ -1,0 +1,5 @@
+<noinclude>
+Abre a tabela de estatísticas do jogador. Ver [[Predefinição:Estatística Jogador]].
+</noinclude><includeonly>
+{| class="wikitable estatisticas-rb"
+! Época !! Competição !! Jogos !! Golos !! Amarelos !! Vermelhos</includeonly>

@@ -1,0 +1,69 @@
+<noinclude>
+Subpredefinição da [[Predefinição:Infobox Época]]: gera, a partir das tabelas Cargo, as secções «Jogos oficiais», «Jogos particulares», «Plantel» e «Melhores marcadores» de uma época.
+
+Os jogos e o plantel só existem para o futebol: as tabelas Jogos e Jogadores ainda não têm o campo modalidade (ponto em aberto na especificação). Nas outras modalidades, esta predefinição não escreve nada.
+
+Na coluna «Resultado», os golos do SC Braga vêm sempre primeiro. Os marcadores aparecem em duas tabelas separadas, sem nunca as somar: «Golos por época», da tabela '''EstatisticasJogador''' (exclusivamente <code>competicao=Total</code>, o total declarado da época, sem somar grupos nem carreira), e «Golos registados nas fichas de jogo», da tabela '''Golos''' (só os jogos oficiais com ficha). Assim, fichas incompletas não substituem os totais das estatísticas.
+
+== Utilização ==
+<pre>
+{{Infobox Época/listas|epoca=1985-86|modalidade=Futebol}}
+</pre>
+</noinclude><includeonly>{{#ifeq:{{{modalidade|Futebol}}}|Futebol|
+== Jogos oficiais ==
+{{#cargo_query:tables=Jogos
+|fields=_pageName=Jogo, data=Data, competicao=Competição, fase=Fase, local=Local, CONCAT(golos_braga,'–',golos_adversario)=Resultado, resultado=V/E/D
+|where=epoca="{{{epoca}}}" AND tipo="Oficial"
+|order by=data
+|limit=200
+|format=table
+|default=Ainda não há jogos oficiais registados nesta época.
+}}
+
+== Jogos particulares ==
+{{#cargo_query:tables=Jogos
+|fields=_pageName=Jogo, data=Data, local=Local, CONCAT(golos_braga,'–',golos_adversario)=Resultado
+|where=epoca="{{{epoca}}}" AND tipo="Particular"
+|order by=data
+|limit=100
+|format=table
+|default=Ainda não há jogos particulares registados nesta época.
+}}
+
+== Plantel ==
+{{#cargo_query:tables=Jogadores
+|fields=_pageName=Jogador, posicao=Posição, nacionalidade=Nacionalidade
+|where=epocas HOLDS "{{{epoca}}}"
+|order by=posicao, nome
+|limit=100
+|format=table
+|default=Ainda não há jogadores registados nesta época.
+}}
+
+== Melhores marcadores ==
+As duas tabelas vêm de fontes diferentes e não se somam.
+
+=== Golos por época (estatísticas) ===
+{{#cargo_query:tables=EstatisticasJogador
+|fields=_pageName=Jogador, ROUND(SUM(golos))=Golos
+|where=epoca="{{{epoca}}}" AND competicao="Total" AND golos > 0
+|group by=_pageName
+|order by=SUM(golos) DESC, _pageName
+|limit=10
+|format=table
+|default=Ainda não há estatísticas de golos registadas nesta época.
+}}
+
+=== Golos registados nas fichas de jogo ===
+Só conta os jogos oficiais desta época que já têm ficha de jogo; pode não ser o total da época.
+{{#cargo_query:tables=Golos,Jogos
+|join on=Golos._pageName=Jogos._pageName
+|fields=Golos.jogador=Jogador, COUNT(*)=Golos
+|where=Jogos.epoca="{{{epoca}}}" AND Jogos.tipo="Oficial" AND Golos.equipa="SC Braga" AND Golos.tipo<>"Autogolo"
+|group by=Golos.jogador
+|order by=COUNT(*) DESC, Golos.jogador
+|limit=10
+|format=table
+|default=Ainda não há fichas de jogo com golos nesta época.
+}}
+}}</includeonly>

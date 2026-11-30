@@ -1,0 +1,5 @@
+<noinclude>
+Subpredefinição da [[Predefinição:Infobox Jogo]]: devolve '''Vitória''', '''Empate''' ou '''Derrota''' a partir dos golos do SC Braga (1) e do adversário (2). Se faltar algum dos golos ou não for um número, não devolve nada.
+
+<code><nowiki>{{Infobox Jogo/resultado|2|1}}</nowiki></code> → {{Infobox Jogo/resultado|2|1}}
+</noinclude><includeonly>{{#if:{{Só algarismos|{{{1|}}}}}|{{#if:{{Só algarismos|{{{2|}}}}}|{{#ifexpr:{{{1}}} > {{{2}}}|Vitória|{{#ifexpr:{{{1}}} = {{{2}}}|Empate|Derrota}}}}}}}}</includeonly>

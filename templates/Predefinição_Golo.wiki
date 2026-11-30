@@ -1,0 +1,42 @@
+<noinclude>
+{{#cargo_declare:_table=Golos
+|jogador=String
+|minuto=String
+|ordinal=Integer
+|equipa=String
+|tipo=String
+}}
+Subpredefinição da ficha de jogo: um golo (de qualquer das equipas). Guarda uma linha na tabela Cargo '''Golos'''.
+
+O jogador é texto e não ligação, porque os jogadores adversários não têm página. Quando o golo é do SC Braga (e não é autogolo), o nome aparece com ligação para a página do jogador.
+
+Cada ocorrência recebe um <code>ordinal</code> técnico diferente dentro da ficha, mesmo quando jogador e minuto se repetem. Assim, golos legítimos idênticos não são suprimidos pelo Cargo. O ordinal não é apresentado.
+
+== Utilização ==
+<pre>
+== Golos ==
+{{Golo|jogador=João Exemplo|minuto=23|equipa=SC Braga|ordinal=1}}
+{{Golo|jogador=Carlos Adversário|minuto=90+2|equipa=FC Porto|tipo=Penálti|ordinal=2}}
+</pre>
+
+== Parâmetros ==
+{| class="wikitable"
+! Parâmetro !! Tipo !! Obrigatório !! Notas
+|-
+| jogador || Texto || Sim || Nome do marcador; sem jogador ou equipa, a linha não é guardada
+|-
+| minuto || Texto || Não || Notação original, incluindo 90+2, 1p, 2p; vazio = desconhecido
+|-
+| ordinal || Inteiro || Não || Ordem técnica da ocorrência na ficha; atribuir valores distintos para conservar golos repetidos
+|-
+| equipa || Texto || Sim || SC Braga ou o nome do adversário (igual ao da Infobox Jogo). Num autogolo, é a equipa que '''beneficiou''' do golo
+|-
+| tipo || Texto || Não || Normal (por omissão), Penálti ou Autogolo
+|}
+</noinclude><includeonly>{{#if:{{{jogador|}}}|{{#if:{{{equipa|}}}|{{#cargo_store:_table=Golos
+|jogador={{{jogador}}}
+|minuto={{{minuto|}}}
+|ordinal={{Só algarismos|{{{ordinal|}}}}}
+|equipa={{{equipa}}}
+|tipo={{#if:{{{tipo|}}}|{{{tipo}}}|Normal}}
+}}}}}}<div class="ficha-linha ficha-golo"><span class="ficha-minuto">{{{minuto|}}}</span> ⚽ {{#ifeq:{{{equipa|}}}|SC Braga|{{#ifeq:{{{tipo|}}}|Autogolo|{{{jogador|}}}|[[{{{jogador|}}}]]}}|{{{jogador|}}}}}{{#switch:{{{tipo|}}}|Penálti=&#32;(g.p.)|Autogolo=&#32;(p.b.)}} <small>({{{equipa|<span class="error">equipa em falta</span>}}})</small></div>{{#if:{{{jogador|}}}|{{#if:{{{equipa|}}}||[[Categoria:Fichas de jogo com erros]]}}|[[Categoria:Fichas de jogo com erros]]}}{{#switch:{{{tipo|}}}|Normal|Penálti|Autogolo|=|#default=[[Categoria:Fichas de jogo com erros]]}}{{#if:{{{ordinal|}}}|{{#if:{{Só algarismos|{{{ordinal|}}}}}||[[Categoria:Fichas de jogo com erros]]}}}}</includeonly>

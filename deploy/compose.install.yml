@@ -1,0 +1,4 @@
+# Só para o instalador inicial: o MediaWiki não instala com LocalSettings.php montado.
+services:
+  mediawiki:
+    volumes: !reset []

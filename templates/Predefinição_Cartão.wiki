@@ -1,0 +1,37 @@
+<noinclude>
+{{#cargo_declare:_table=Cartoes
+|jogador=String
+|minuto=String
+|ordinal=Integer
+|cor=String
+|equipa=String
+}}
+Subpredefinição da ficha de jogo: um cartão (de qualquer das equipas). Guarda uma linha na tabela Cargo '''Cartoes'''.
+
+== Utilização ==
+<pre>
+== Cartões ==
+{{Cartão|jogador=Rui Teste|minuto=90+2|cor=Amarelo|equipa=SC Braga|ordinal=1}}
+</pre>
+
+== Parâmetros ==
+{| class="wikitable"
+! Parâmetro !! Tipo !! Obrigatório !! Notas
+|-
+| jogador || Texto || Sim || Nome do jogador; sem jogador, cor ou equipa, a linha não é guardada
+|-
+| minuto || Texto || Não || Notação original, incluindo 90+2, 1p, 2p; vazio = desconhecido
+|-
+| ordinal || Inteiro || Não || Ordem técnica da ocorrência na ficha; valores distintos conservam cartões repetidos; não é apresentado
+|-
+| cor || Texto || Sim || Amarelo, Segundo amarelo ou Vermelho
+|-
+| equipa || Texto || Sim || SC Braga ou o nome do adversário (igual ao da Infobox Jogo)
+|}
+</noinclude><includeonly>{{#if:{{{jogador|}}}|{{#if:{{{equipa|}}}|{{#if:{{{cor|}}}|{{#cargo_store:_table=Cartoes
+|jogador={{{jogador}}}
+|minuto={{{minuto|}}}
+|ordinal={{Só algarismos|{{{ordinal|}}}}}
+|cor={{{cor}}}
+|equipa={{{equipa}}}
+}}}}}}}}<div class="ficha-linha ficha-cartao"><span class="ficha-minuto">{{{minuto|}}}</span> {{#switch:{{{cor|}}}|Amarelo=<span title="Amarelo">🟨</span>|Segundo amarelo=<span title="Segundo amarelo">🟨🟥</span>|Vermelho=<span title="Vermelho">🟥</span>|#default=<span class="error">cor inválida</span>[[Categoria:Fichas de jogo com erros]]}} {{#ifeq:{{{equipa|}}}|SC Braga|[[{{{jogador|}}}]]|{{{jogador|}}}}} <small>({{{equipa|<span class="error">equipa em falta</span>}}})</small></div>{{#if:{{{jogador|}}}|{{#if:{{{equipa|}}}||[[Categoria:Fichas de jogo com erros]]}}|[[Categoria:Fichas de jogo com erros]]}}{{#if:{{{ordinal|}}}|{{#if:{{Só algarismos|{{{ordinal|}}}}}||[[Categoria:Fichas de jogo com erros]]}}}}</includeonly>

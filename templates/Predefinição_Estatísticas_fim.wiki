@@ -1,0 +1,4 @@
+<noinclude>
+Fecha a tabela de estatísticas do jogador. Ver [[Predefinição:Estatística Jogador]].
+</noinclude><includeonly>
+|}</includeonly>

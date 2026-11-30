@@ -1,0 +1,17 @@
+<noinclude>
+Navbox com todos os treinadores do SC Braga, por ordem da primeira época. É gerada a partir da tabela Cargo '''Treinadores'''. Colocar no fim das páginas de treinadores.
+
+<pre>
+{{Navbox Treinadores}}
+</pre>
+</noinclude><includeonly>{{Navbox
+|titulo=[[:Categoria:Treinadores do SC Braga|Treinadores do SC Braga]]
+|conteudo={{#cargo_query:tables=Treinadores
+|fields=_pageName
+|order by=epocas, nome
+|limit=300
+|format=list
+|delimiter= · 
+|default=Ainda não há treinadores registados.
+}}
+}}</includeonly>

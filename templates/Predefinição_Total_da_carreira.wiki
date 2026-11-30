@@ -1,0 +1,9 @@
+<noinclude>
+Linha «Total» da carreira no SC Braga (sem época) nas estatísticas do jogador. É o mesmo que <code><nowiki>{{Estatística Jogador|competicao=Total|…}}</nowiki></code>; o [[Form:Jogador]] preenche-a sozinho com os jogos e golos da infobox. Sem jogos nem golos, não grava nada. O «Por prova» e os totais do jogador leem esta linha.
+
+Vai entre [[Predefinição:Estatísticas início]] e [[Predefinição:Estatísticas fim]].
+<pre>
+{{Total da carreira|jogos=120|golos=40}}
+</pre>
+</noinclude><includeonly>{{#if:{{{jogos|}}}{{{golos|}}}|{{Estatística Jogador|competicao=Total|jogos={{{jogos|}}}|golos={{{golos|}}}|amarelos={{{amarelos|}}}|vermelhos={{{vermelhos|}}}}}}}</includeonly>
+

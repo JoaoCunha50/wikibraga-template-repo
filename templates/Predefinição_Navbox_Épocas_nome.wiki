@@ -1,0 +1,7 @@
+<noinclude>
+Subpredefinição da [[Predefinição:Navbox Épocas]]: dado o ano em que a época começa (1) e a modalidade (2), devolve o nome da página da época.
+
+<code><nowiki>{{Navbox Épocas/nome|1999}}</nowiki></code> → {{Navbox Épocas/nome|1999}}
+
+<code><nowiki>{{Navbox Épocas/nome|2015|Futsal}}</nowiki></code> → {{Navbox Épocas/nome|2015|Futsal}}
+</noinclude><includeonly>Época {{{1}}}-{{padleft:{{#expr:({{{1}}}+1) mod 100}}|2|0}}{{#switch:{{{2|}}}|Futebol|=|#default=&#32;({{{2}}})}}</includeonly>

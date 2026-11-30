@@ -1,0 +1,11 @@
+<noinclude>
+Predefinição auxiliar das infoboxes: mostra a imagem (só o nome do ficheiro, sem «Ficheiro:») numa linha a toda a largura. Se o nome estiver vazio, não escreve nada. Pode ser chamada logo a seguir a outra (sem mudar de linha), o que evita espaços em branco na caixa; tem de estar, dentro de uma tabela <code>class="infobox-rb"</code>.
+
+== Utilização ==
+<pre>
+{{Infobox imagem|{{{foto|}}}|legenda opcional}}
+</pre>
+</noinclude><includeonly>{{#if:{{{1|}}}|<nowiki/>
+{{!}}-
+{{!}} colspan="2" class="infobox-imagem" {{!}} [[Ficheiro:{{{1}}}|240px{{#if:{{{2|}}}|{{!}}{{{2}}}}}]]{{#if:{{{2|}}}|<br /><small>{{{2}}}</small>}}
+}}</includeonly>

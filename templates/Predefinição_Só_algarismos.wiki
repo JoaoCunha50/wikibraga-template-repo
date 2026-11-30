@@ -1,0 +1,17 @@
+<noinclude>
+Validação de números inteiros: devolve o valor se só tiver algarismos; caso contrário, não devolve nada. Serve tanto para testar (<code>#if</code>) como para guardar no Cargo só valores corretos. O 0 é válido.
+
+{| class="wikitable"
+! Entrada !! Resultado
+|-
+| <code>15230</code> || {{Só algarismos|15230}}
+|-
+| <code>0</code> || {{Só algarismos|0}}
+|-
+| <code>90+2</code> || {{Só algarismos|90+2}}
+|-
+| <code>25.000</code> || {{Só algarismos|25.000}}
+|-
+| <code>dois</code> || {{Só algarismos|dois}}
+|}
+</noinclude><includeonly>{{#if:{{{1|}}}|{{#if:{{#replace:{{#replace:{{#replace:{{#replace:{{#replace:{{#replace:{{#replace:{{#replace:{{#replace:{{#replace:{{{1}}}|0|}}|1|}}|2|}}|3|}}|4|}}|5|}}|6|}}|7|}}|8|}}|9|}}||{{{1}}}}}}}</includeonly>

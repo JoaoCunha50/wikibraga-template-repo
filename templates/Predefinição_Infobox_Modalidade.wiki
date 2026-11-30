@@ -1,0 +1,83 @@
+<noinclude>
+{{#cargo_declare:_table=Modalidades
+|nome=String
+|wikidata=String
+|foto=File
+|ano_fundacao=Integer
+|genero=String
+|recinto=String
+|estado=String
+|palmares=List (,) of String
+}}
+Infobox para as páginas das modalidades do SC Braga (ex.: Futsal). Guarda os dados na tabela Cargo '''Modalidades'''.
+
+A história da modalidade fica no texto da página. O topo da página, os números, o palmarés, as finais, as épocas, as lendas, os treinadores e os estádios são preenchidos sozinhos a partir dos jogos, jogadores e treinadores registados no wiki.
+
+== Utilização ==
+<pre>
+{{Infobox Modalidade
+|nome         = Futsal
+|wikidata     =
+|foto         = Modalidade_Futsal.jpg
+|ano_fundacao = 
+|genero       = Masculino / Feminino / Misto
+|recinto      = 
+|estado       = Ativa / Extinta
+|palmares     = 
+|descricao    =
+}}
+</pre>
+
+== Parâmetros ==
+{| class="wikitable"
+! Parâmetro !! Tipo !! Obrigatório !! Notas
+|-
+| nome || Texto || Sim || Igual ao nome da página
+|-
+| wikidata || Texto || Não || QID explícito, guardado no Cargo e não apresentado; vazio se desconhecido
+|-
+| foto || Ficheiro || Não || Só o nome do ficheiro
+|-
+| ano_fundacao || Inteiro || Não || Ano em que a secção foi criada
+|-
+| genero || Texto || Não || Masculino, Feminino ou Misto
+|-
+| recinto || Texto || Não || Estádio ou pavilhão habitual
+|-
+| estado || Texto || Não || Ativa ou Extinta; vazio quando a fonte não o indica
+|-
+| palmares || Lista (,) || Não || Títulos principais
+|-
+| descricao || Texto || Não || Frase curta no topo da página; sem ela é escrita uma a partir dos jogos
+|}
+
+== Categorias automáticas ==
+* Modalidades do SC Braga
+* Modalidades extintas
+* Manutenção: Modalidades com dados inválidos (estado ou género fora da lista)
+</noinclude><includeonly>{{#cargo_store:_table=Modalidades
+|nome={{{nome|{{PAGENAME}}}}}
+|wikidata={{{wikidata|}}}
+|foto={{{foto|}}}
+|ano_fundacao={{Só algarismos|{{{ano_fundacao|}}}}}
+|genero={{{genero|}}}
+|recinto={{{recinto|}}}
+|estado={{{estado|}}}
+|palmares={{{palmares|}}}
+}}<div class="rb-mod" data-nome="{{{nome|{{PAGENAME}}}}}" data-fundacao="{{Só algarismos|{{{ano_fundacao|}}}}}">
+<div class="rb-mod-hero">
+<div class="rb-mod-hero__conteudo">
+<div class="rb-mod-hero__texto">
+<div class="rb-mod-hero__nome">{{{nome|{{PAGENAME}}}}}</div>
+<div class="rb-jog-hero__descricao">{{{descricao|}}}</div>
+<div class="rb-jog-hero__etiquetas">{{#if:{{Só algarismos|{{{ano_fundacao|}}}}}|<span class="rb-jog-etiqueta">Fundado em {{{ano_fundacao}}}</span>}}{{#if:{{{recinto|}}}|<span class="rb-jog-etiqueta">{{{recinto}}}</span>}}{{#if:{{{genero|}}}|<span class="rb-jog-etiqueta">{{{genero}}}</span>}}{{#ifeq:{{{estado|}}}|Extinta|<span class="rb-jog-etiqueta">Extinta</span>}}</div>
+</div>
+</div>
+</div>
+<div class="rb-mod-lateral">
+<div class="rb-jog-cartao rb-mod-ficha">
+<div class="rb-pp-rotulo">Ficha</div>
+{{#if:{{Só algarismos|{{{ano_fundacao|}}}}}|<div class="rb-jog-ficha__linha"><span>Fundação</span><span>{{{ano_fundacao}}}</span></div>}}{{#if:{{{genero|}}}|<div class="rb-jog-ficha__linha"><span>Género</span><span>{{{genero}}}</span></div>}}{{#if:{{{recinto|}}}|<div class="rb-jog-ficha__linha"><span>Recinto</span><span>{{{recinto}}}</span></div>}}{{#if:{{{estado|}}}|<div class="rb-jog-ficha__linha"><span>Estado</span><span>{{{estado}}}</span></div>}}{{#if:{{{palmares|}}}|<div class="rb-jog-ficha__linha"><span>Palmarés</span><span>{{{palmares}}}</span></div>}}
+</div>
+</div>
+</div>[[Categoria:Modalidades do SC Braga]]{{#ifeq:{{{estado|}}}|Extinta|[[Categoria:Modalidades extintas]]}}{{#switch:{{{estado|}}}|Ativa|Extinta|=|#default=[[Categoria:Modalidades com dados inválidos]]}}{{#switch:{{{genero|}}}|Masculino|Feminino|Misto|=|#default=[[Categoria:Modalidades com dados inválidos]]}}{{#if:{{{ano_fundacao|}}}|{{#if:{{Só algarismos|{{{ano_fundacao|}}}}}||[[Categoria:Modalidades com dados inválidos]]}}}}</includeonly>

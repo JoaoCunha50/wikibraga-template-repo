@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+/data/
+/fotos/
+/deploy/backups/
+*.sql
+*.sql.gz
+*.tar.gz
+*.pem
+*.key
+.ovpn
+*.ovpn
+.venv/
+.state/
+.direnv/
+__pycache__/

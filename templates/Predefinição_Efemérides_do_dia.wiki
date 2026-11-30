@@ -1,0 +1,57 @@
+<noinclude>
+Lista os jogos, os aniversários de jogadores e os grandes momentos de um dia do ano. Sem parâmetros, usa o dia civil local da wiki, configurada para Europe/Lisbon. É a base para a página de Efemérides e para a Homepage (Equipa 2), que podem usar só as secções que quiserem.
+
+Só entram datas completas: uma data só com o ano ou só com o ano e o mês não aparece em nenhum dia. Datas qualificadas ou incertas conservadas apenas em campos de texto também não geram aniversários.
+
+== Utilização ==
+<pre>
+{{Efemérides do dia}}
+{{Efemérides do dia|mes=10|dia=14}}
+{{Efemérides do dia|mostrar=jogos}}
+</pre>
+
+== Parâmetros ==
+{| class="wikitable"
+! Parâmetro !! Tipo !! Obrigatório !! Notas
+|-
+| mes || Inteiro || Não || 1 a 12; por omissão, LOCALMONTH
+|-
+| dia || Inteiro || Não || 1 a 31; por omissão, LOCALDAY
+|-
+| mostrar || Texto || Não || jogos, nascimentos ou momentos; por omissão, mostra as três
+|}
+
+A página com esta predefinição fica guardada em cache. Confirmar a atualização no dia civil local; uma purga diária pode ser usada para forçar a renovação.
+</noinclude><includeonly>{{#switch:{{{mostrar|jogos}}}|jogos=
+=== Jogos neste dia ===
+{{#cargo_query:tables=Jogos
+|fields=YEAR(data)=Ano, _pageName=Jogo, competicao=Competição, CONCAT(golos_braga,'–',golos_adversario)=Resultado
+|where=MONTH(data)={{{mes|{{LOCALMONTH}}}}} AND DAYOFMONTH(data)={{{dia|{{LOCALDAY}}}}} AND data__precision = 1
+|order by=data
+|limit=50
+|format=table
+|default=Não há jogos registados neste dia.
+}}
+}}
+{{#switch:{{{mostrar|nascimentos}}}|nascimentos=
+=== Nasceram neste dia ===
+{{#cargo_query:tables=Jogadores
+|fields=YEAR(data_nascimento)=Ano, _pageName=Jogador, posicao=Posição
+|where=MONTH(data_nascimento)={{{mes|{{LOCALMONTH}}}}} AND DAYOFMONTH(data_nascimento)={{{dia|{{LOCALDAY}}}}} AND data_nascimento__precision = 1
+|order by=data_nascimento
+|limit=50
+|format=table
+|default=Não há jogadores registados que tenham nascido neste dia.
+}}
+}}
+{{#switch:{{{mostrar|momentos}}}|momentos=
+=== Grandes momentos neste dia ===
+{{#cargo_query:tables=GrandesMomentos
+|fields=YEAR(data)=Ano, _pageName=Momento, resumo=Resumo
+|where=MONTH(data)={{{mes|{{LOCALMONTH}}}}} AND DAYOFMONTH(data)={{{dia|{{LOCALDAY}}}}} AND data__precision = 1
+|order by=data
+|limit=50
+|format=table
+|default=Não há grandes momentos registados neste dia.
+}}
+}}</includeonly>

@@ -1,0 +1,3 @@
+<noinclude>
+Subpredefinição da [[Predefinição:Ligar lista]]: devolve o texto que fecha uma ligação e abre a seguinte. Existe porque os parênteses retos não podem ser escritos diretamente dentro de <code>#replace</code>.
+</noinclude><includeonly>]], [[</includeonly>

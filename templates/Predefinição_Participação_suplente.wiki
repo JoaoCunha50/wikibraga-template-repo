@@ -1,0 +1,17 @@
+<noinclude>
+{{#cargo_attach:_table=Participacoes}}
+Auxiliar técnico de [[Predefinição:Substituição]], associado à tabela Cargo '''Participacoes''', declarada em [[Predefinição:Onze]]. Guarda quem efetivamente entrou (<code>titular=Não</code>), sem linha visível e sem guardar suplentes não utilizados. A associação permite reconstruir Participacoes independentemente de Substituicoes, incluindo fichas sem Onze.
+
+== Utilização ==
+<pre>
+{{Participação suplente|jogador=Nome exato da página}}
+</pre>
+
+O único parâmetro é <code>jogador</code> (Página). Vazio não guarda nada. Substituição já chama este auxiliar: não repetir a chamada para a mesma entrada. Só usar diretamente quando a participação suplente é conhecida mas a cadeia de substituição não está documentada; não inventar quem saiu ou o minuto. Um titular usa Onze, nunca este auxiliar. Chamadas repetidas com o mesmo jogador guardam a mesma participação, não eventos distintos.
+
+O ficheiro <code>Predefinição_Participação_suplente.wiki</code> publica-se como <code>Predefinição:Participação suplente</code>, sem barra.
+</noinclude><includeonly>{{#if:{{{jogador|}}}|{{#cargo_store:_table=Participacoes
+|jogador={{{jogador}}}
+|capitao=Não
+|titular=Não
+}}}}</includeonly>

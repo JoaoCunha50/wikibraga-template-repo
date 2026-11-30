@@ -1,0 +1,15 @@
+<noinclude>
+Validação de épocas: devolve a época se estiver no formato AAAA-AA, com o segundo ano a seguir ao primeiro; caso contrário, não devolve nada.
+
+{| class="wikitable"
+! Entrada !! Resultado
+|-
+| <code>1990-91</code> || {{Época válida|1990-91}}
+|-
+| <code>1999-00</code> || {{Época válida|1999-00}}
+|-
+| <code>1990/91</code> || {{Época válida|1990/91}}
+|-
+| <code>1990-92</code> || {{Época válida|1990-92}}
+|}
+</noinclude><includeonly>{{#if:{{Só algarismos|{{#sub:{{{1|}}}|0|4}}}}|{{#ifeq:{{#sub:{{{1|}}}|0|4}}-{{padleft:{{#expr:({{#sub:{{{1|}}}|0|4}}+1) mod 100}}|2|0}}|{{{1|}}}|{{{1|}}}}}}}</includeonly>

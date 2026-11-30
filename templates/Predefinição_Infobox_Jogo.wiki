@@ -1,0 +1,132 @@
+<noinclude>
+{{#cargo_declare:_table=Jogos
+|fonte_id=String
+|data=Date
+|epoca=String
+|competicao=String
+|fase=String
+|adversario=String
+|local=String
+|estadio=String
+|golos_braga=Integer
+|golos_adversario=Integer
+|penaltis=String
+|resultado=String
+|treinador=Page
+|arbitro=String
+|assistencia=Integer
+|tipo=String
+}}
+Infobox para as páginas de jogos do SC Braga. Guarda os dados na tabela Cargo '''Jogos'''.
+
+O nome da página é «AAAA-MM-DD Casa vs Fora» (ex.: ''1985-10-09 SC Braga vs Benfica''). Por baixo da infobox vem a ficha de jogo, com as predefinições [[Predefinição:Onze|Onze]], [[Predefinição:Substituição|Substituição]], [[Predefinição:Golo|Golo]] e [[Predefinição:Cartão|Cartão]].
+
+O campo '''resultado''' (Vitória, Empate ou Derrota) não é parâmetro: é calculado a partir dos golos e guardado na tabela, para facilitar consultas como o histórico contra um adversário.
+
+== Utilização ==
+<pre>
+{{Infobox Jogo
+|fonte_id         =
+|data             = AAAA-MM-DD
+|epoca            = AAAA-AA
+|competicao       = I Divisão
+|fase             = Jornada 7
+|adversario       = 
+|local            = Casa / Fora / Neutro
+|estadio          = 
+|golos_braga      = 
+|golos_adversario = 
+|penaltis         = 
+|treinador        = 
+|arbitro          = 
+|assistencia      = 
+|tipo             = Oficial / Particular
+}}
+</pre>
+
+== Parâmetros ==
+{| class="wikitable"
+! Parâmetro !! Tipo !! Obrigatório !! Notas
+|-
+| data || Data || Sim || AAAA-MM-DD (usado nas Efemérides)
+|-
+| epoca || Texto || Sim || AAAA-AA; liga o jogo à página da época
+|-
+| competicao || Texto || Sim || Ver [[Predefinição:Competição válida]]; inclui Campeonato de Portugal, Torneio de Competência I/II Divisão e Taça Federação Portuguesa de Futebol. Grupos estatísticos, como UEFA, não são competições de jogos
+|-
+| fase || Texto || Não || Jornada 7, Oitavos de final, Final, ...
+|-
+| adversario || Texto || Sim || Nome curto do clube, sempre com a mesma grafia
+|-
+| local || Texto || Sim || Casa, Fora ou Neutro
+|-
+| estadio || Texto || Não ||
+|-
+| golos_braga || Inteiro || Sim || Golos do SC Braga no fim do jogo (com prolongamento)
+|-
+| golos_adversario || Inteiro || Sim ||
+|-
+| penaltis || Texto || Não || Só se houve desempate, '''golos do SC Braga primeiro''' (ex.: 4-3)
+|-
+| treinador || Página || Não || Nome da página do treinador do SC Braga
+|-
+| arbitro || Texto || Não ||
+|-
+| assistencia || Inteiro || Não || Só algarismos
+|-
+| tipo || Texto || Sim || Oficial ou Particular
+|-
+| fonte_id || Texto || Não || NUM técnico da fonte, guardado no Cargo e não apresentado
+|}
+
+== Categorias automáticas ==
+* Jogos do SC Braga
+* Jogos da época AAAA-AA
+* Jogos da <competição> (ex.: Jogos da Taça de Portugal); Jogos particulares
+* Manutenção: Jogos sem resultado (falta um dos golos); Jogos com dados inválidos (competição, local ou tipo fora da lista; data, época ou adversário em falta ou com formato errado; golos ou assistência que não sejam números)
+
+== Página do jogo ==
+A predefinição desenha o topo da página (competição, data, estádio, equipas e resultado) e a ficha lateral. O resto (crónica, grandes penalidades, cronologia, onze inicial, golos, suplentes, jogos relacionados e última edição) é montado automaticamente a partir das predefinições Onze, Substituição, Golo e Cartão desta página.
+
+Só se mostra o lado do SC Braga, que é o que as fichas registam; os golos do adversário aparecem como «Golo do <adversário>», sem marcador.
+
+O texto escrito na página aparece como '''crónica'''. As linhas «Localidade», «Estado/notas do resultado», «Suplentes não utilizados» e «Penáltis» são usadas no topo, nos suplentes e nas grandes penalidades.
+
+Parâmetro opcional, só para apresentação: '''frase''' — frase em itálico por baixo do resultado (ex.: A segunda Taça da história, 50 anos depois).
+</noinclude><includeonly>{{#cargo_store:_table=Jogos
+|fonte_id={{{fonte_id|}}}
+|data={{Data válida|{{{data|}}}}}
+|epoca={{Época válida|{{{epoca|}}}}}
+|competicao={{{competicao|}}}
+|fase={{{fase|}}}
+|adversario={{{adversario|}}}
+|local={{{local|}}}
+|estadio={{{estadio|}}}
+|golos_braga={{Só algarismos|{{{golos_braga|}}}}}
+|golos_adversario={{Só algarismos|{{{golos_adversario|}}}}}
+|penaltis={{{penaltis|}}}
+|resultado={{Infobox Jogo/resultado|{{{golos_braga|}}}|{{{golos_adversario|}}}}}
+|treinador={{{treinador|}}}
+|arbitro={{{arbitro|}}}
+|assistencia={{Só algarismos|{{{assistencia|}}}}}
+|tipo={{{tipo|}}}
+}}<div class="rb-jogo" data-adversario="{{{adversario|}}}" data-local="{{{local|}}}" data-data="{{{data|}}}" data-epoca="{{{epoca|}}}" data-competicao="{{{competicao|}}}" data-fase="{{{fase|}}}" data-penaltis="{{{penaltis|}}}" data-resultado="{{Infobox Jogo/resultado|{{{golos_braga|}}}|{{{golos_adversario|}}}}}" data-treinador="{{{treinador|}}}">
+<div class="rb-jogo-hero">
+<div class="rb-jogo-hero__pilulas"><span class="rb-jogo-pilula rb-jogo-pilula--prova"><span class="rb-ico rb-ico--trofeu" aria-hidden="true"></span>{{#if:{{{fase|}}}|{{{fase}}}&#32;·&#32;}}{{{competicao|}}}{{#if:{{{epoca|}}}|&#32;<em>{{{epoca}}}</em>}}</span></div>
+<div class="rb-jogo-hero__pilulas">{{#if:{{{data|}}}|<span class="rb-jogo-pilula">{{#ifeq:{{#time:Y-m-d|{{{data|}}}}}|{{{data|}}}|{{ucfirst:{{#time:l|{{{data|}}}}}}},&#32;}}{{Data formatada|{{{data|}}}}}</span>}}{{#if:{{{estadio|}}}|<span class="rb-jogo-pilula rb-jogo-pilula--estadio">{{#ifeq:{{padleft:|7|{{{estadio}}}}}|Estádio||Estádio&#32;}}{{{estadio}}}</span>}}</div>
+<div class="rb-jogo-hero__placar">
+<div class="rb-jogo-equipa rb-jogo-equipa--braga"><span class="rb-jogo-equipa__simbolo">[[Ficheiro:Simbolo SC Braga.png|56px|link=|alt=]]</span><span class="rb-jogo-equipa__nome">SC Braga</span><span class="rb-jogo-equipa__golos"></span></div>
+<div class="rb-jogo-resultado"><div class="rb-jogo-resultado__numeros"><span class="rb-jogo-resultado__braga">{{#if:{{Só algarismos|{{{golos_braga|}}}}}|{{{golos_braga}}}|–}}</span><span class="rb-jogo-resultado__traco" aria-hidden="true"></span><span class="rb-jogo-resultado__adversario">{{#if:{{Só algarismos|{{{golos_adversario|}}}}}|{{{golos_adversario}}}|–}}</span></div><div class="rb-jogo-resultado__nota"></div></div>
+<div class="rb-jogo-equipa rb-jogo-equipa--adversario"><span class="rb-jogo-equipa__nome">{{{adversario|?}}}</span><span class="rb-jogo-equipa__golos"></span></div>
+</div>
+{{#if:{{{frase|}}}|<div class="rb-jogo-hero__frase">{{{frase}}}</div>}}
+</div>
+<div class="rb-jogo-lateral">
+<div class="rb-jog-cartao rb-jogo-ficha">
+<div class="rb-pp-rotulo">Ficha do jogo</div>
+{{#if:{{{competicao|}}}|<div class="rb-jog-ficha__linha"><span>Competição</span><span>{{{competicao}}}</span></div>}}{{#if:{{{fase|}}}|<div class="rb-jog-ficha__linha"><span>Fase</span><span>{{{fase}}}</span></div>}}{{#if:{{{epoca|}}}|<div class="rb-jog-ficha__linha"><span>Época</span><span>{{#if:{{Época válida|{{{epoca|}}}}}|[[Época {{{epoca}}}|{{{epoca}}}]]|{{{epoca}}}}}</span></div>}}{{#if:{{{data|}}}|<div class="rb-jog-ficha__linha"><span>Data</span><span>{{Data formatada|{{{data|}}}}}</span></div>}}{{#if:{{{estadio|}}}|<div class="rb-jog-ficha__linha" data-linha="estadio"><span>Estádio</span><span>{{{estadio}}}</span></div>}}{{#if:{{{local|}}}|<div class="rb-jog-ficha__linha"><span>Local</span><span>{{#switch:{{{local}}}|Casa=Em casa|Fora=Fora|Neutro=Campo neutro|#default={{{local}}}}}</span></div>}}{{#if:{{{arbitro|}}}|<div class="rb-jog-ficha__linha"><span>Árbitro</span><span>{{{arbitro}}}</span></div>}}{{#if:{{Só algarismos|{{{assistencia|}}}}}|<div class="rb-jog-ficha__linha"><span>Assistência</span><span>{{formatnum:{{{assistencia}}}}} espectadores</span></div>}}{{#if:{{{treinador|}}}|<div class="rb-jog-ficha__linha"><span>Treinador</span><span>[[{{{treinador}}}]]</span></div>}}{{#if:{{{tipo|}}}|<div class="rb-jog-ficha__linha"><span>Tipo</span><span>{{{tipo}}}</span></div>}}
+</div>
+</div>
+</div>
+[[Categoria:Jogos do SC Braga]]{{#if:{{Época válida|{{{epoca|}}}}}|[[Categoria:Jogos da época {{{epoca}}}]]}}{{#ifeq:{{{competicao|}}}|Particular|[[Categoria:Jogos particulares]]|{{#if:{{Competição válida|{{{competicao|}}}}}|[[Categoria:Jogos da {{{competicao}}}]]|[[Categoria:Jogos com dados inválidos]]}}
+}}{{#switch:{{{local|}}}|Casa|Fora|Neutro=|#default=[[Categoria:Jogos com dados inválidos]]}}{{#switch:{{{tipo|}}}|Oficial|Particular=|#default=[[Categoria:Jogos com dados inválidos]]}}{{#if:{{{golos_braga|}}}|{{#if:{{{golos_adversario|}}}||[[Categoria:Jogos sem resultado]]}}|[[Categoria:Jogos sem resultado]]}}{{#if:{{Data válida|{{{data|}}}}}||[[Categoria:Jogos com dados inválidos]]}}{{#if:{{Época válida|{{{epoca|}}}}}||[[Categoria:Jogos com dados inválidos]]}}{{#if:{{{adversario|}}}||[[Categoria:Jogos com dados inválidos]]}}{{#if:{{{golos_braga|}}}|{{#if:{{Só algarismos|{{{golos_braga|}}}}}||[[Categoria:Jogos com dados inválidos]]}}}}{{#if:{{{golos_adversario|}}}|{{#if:{{Só algarismos|{{{golos_adversario|}}}}}||[[Categoria:Jogos com dados inválidos]]}}}}{{#if:{{{assistencia|}}}|{{#if:{{Só algarismos|{{{assistencia|}}}}}||[[Categoria:Jogos com dados inválidos]]}}}}</includeonly>

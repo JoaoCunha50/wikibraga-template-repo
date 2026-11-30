@@ -1,0 +1,17 @@
+<noinclude>
+Caixa de navegação genérica, para o fundo das páginas (largura toda, título a vermelho). As navboxes específicas ([[Predefinição:Navbox Presidentes]], [[Predefinição:Navbox Treinadores]], [[Predefinição:Navbox Modalidades]]) usam esta.
+
+== Utilização ==
+<pre>
+{{Navbox
+|titulo   = Presidentes do SC Braga
+|conteudo = [[Nome A]] · [[Nome B]]
+}}
+</pre>
+</noinclude><includeonly>
+{| class="navbox-rb"
+|-
+! class="navbox-titulo" | {{{titulo|}}}
+|-
+| {{{conteudo|}}}
+|}</includeonly>

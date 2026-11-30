@@ -1,0 +1,88 @@
+<noinclude>
+{{#cargo_declare:_table=Epocas
+|epoca=String
+|modalidade=String
+|foto_plantel=File
+|divisao=String
+|classificacao=Integer
+|pontos=Integer
+|treinadores=List (,) of Page
+|presidente=Page
+|taca_portugal=String
+|competicao_europeia=String
+|titulos=List (,) of String
+}}
+Infobox para as páginas de épocas («Época AAAA-AA», ou «Época AAAA-AA (Futsal)» nas outras modalidades). Guarda os dados na tabela Cargo '''Epocas'''.
+
+A lista de jogos, o plantel e os melhores marcadores '''não são parâmetros''': a infobox gera-os sozinha, por baixo, com consultas às tabelas Jogos, Jogadores, Golos e EstatisticasJogador. Assim, os scripts só têm de criar cada jogo e cada jogador uma vez. Para não gerar estas listas, usar <code>listas = Não</code>.
+
+No fim da página aparece a navegação para a época anterior e a seguinte ([[Predefinição:Navbox Épocas]]).
+
+== Utilização ==
+<pre>
+{{Infobox Época
+|epoca               = AAAA-AA
+|modalidade          = Futebol
+|foto_plantel        = Plantel_AAAA-AA.jpg
+|divisao             = I Divisão
+|classificacao       = 
+|pontos              = 
+|treinadores         = Nome Treinador, Outro Treinador
+|presidente          = 
+|taca_portugal       = Oitavos de final
+|competicao_europeia = Taça UEFA – Oitavos de final
+|titulos             = 
+}}
+</pre>
+
+== Parâmetros ==
+{| class="wikitable"
+! Parâmetro !! Tipo !! Obrigatório !! Notas
+|-
+| epoca || Texto || Sim || AAAA-AA
+|-
+| modalidade || Texto || Sim || Futebol por omissão; nas outras, igual ao nome da página da modalidade
+|-
+| foto_plantel || Ficheiro || Não || Só o nome do ficheiro
+|-
+| divisao || Texto || Sim || Divisão em que o clube jogou
+|-
+| classificacao || Inteiro || Não || Lugar final no campeonato
+|-
+| pontos || Inteiro || Não ||
+|-
+| treinadores || Lista (,) de páginas || Não || Vários se houve mudança a meio da época
+|-
+| presidente || Página || Não ||
+|-
+| taca_portugal || Texto || Não || 1.ª eliminatória, ..., Final, Vencedor
+|-
+| competicao_europeia || Texto || Não || Ex.: Taça UEFA – Oitavos de final
+|-
+| titulos || Lista (,) || Não ||
+|-
+| listas || Sim/Não || Não || Não = não gerar as listas de jogos, plantel e marcadores
+|}
+
+== Categorias automáticas ==
+* Épocas de Futebol (ou Épocas de Futsal, etc.)
+* Manutenção: Épocas com dados em falta (falta a época ou a divisão; época com formato errado; números mal escritos)
+</noinclude><includeonly>{{#cargo_store:_table=Epocas
+|epoca={{Época válida|{{{epoca|}}}}}
+|modalidade={{#if:{{{modalidade|}}}|{{{modalidade}}}|Futebol}}
+|foto_plantel={{{foto_plantel|}}}
+|divisao={{{divisao|}}}
+|classificacao={{Só algarismos|{{{classificacao|}}}}}
+|pontos={{Só algarismos|{{{pontos|}}}}}
+|treinadores={{{treinadores|}}}
+|presidente={{{presidente|}}}
+|taca_portugal={{{taca_portugal|}}}
+|competicao_europeia={{{competicao_europeia|}}}
+|titulos={{{titulos|}}}
+}}{| class="infobox-rb infobox-epoca"
+|-
+! colspan="2" class="infobox-titulo" | Época {{{epoca|{{PAGENAME}}}}}
+|-
+! colspan="2" class="infobox-subtitulo" | {{#if:{{{modalidade|}}}|{{{modalidade}}}|Futebol}}{{Infobox imagem|{{{foto_plantel|}}}|Plantel {{{epoca|}}}}}{{Infobox linha|Divisão|{{{divisao|}}}}}{{Infobox linha|Classificação|{{#if:{{{classificacao|}}}|{{{classificacao}}}.º lugar}}}}{{Infobox linha|Pontos|{{{pontos|}}}}}{{Infobox linha|Taça de Portugal|{{{taca_portugal|}}}}}{{Infobox linha|Competição europeia|{{{competicao_europeia|}}}}}{{Infobox linha|Títulos|{{{titulos|}}}}}{{Infobox secção|Estrutura|{{{treinadores|}}}{{{presidente|}}}}}{{Infobox linha|Treinador(es)|{{Ligar lista|{{{treinadores|}}}}}}}{{Infobox linha|Presidente|{{#if:{{{presidente|}}}|[[{{{presidente}}}]]}}}}
+|}
+{{#ifeq:{{{listas|}}}|Não||{{#if:{{Época válida|{{{epoca|}}}}}|{{Infobox Época/listas|epoca={{{epoca}}}|modalidade={{#if:{{{modalidade|}}}|{{{modalidade}}}|Futebol}}}}}}}}{{#if:{{Época válida|{{{epoca|}}}}}|{{Navbox Épocas|epoca={{{epoca}}}|modalidade={{{modalidade|}}}}}}}[[Categoria:Épocas de {{#if:{{{modalidade|}}}|{{{modalidade}}}|Futebol}}]]{{#if:{{Época válida|{{{epoca|}}}}}|{{#if:{{{divisao|}}}||[[Categoria:Épocas com dados em falta]]}}|[[Categoria:Épocas com dados em falta]]}}{{#if:{{{classificacao|}}}|{{#if:{{Só algarismos|{{{classificacao|}}}}}||[[Categoria:Épocas com dados em falta]]}}}}{{#if:{{{pontos|}}}|{{#if:{{Só algarismos|{{{pontos|}}}}}||[[Categoria:Épocas com dados em falta]]}}}}</includeonly>
