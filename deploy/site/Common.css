@@ -123,7 +123,7 @@ body,
 
 /* ao passar o rato, as ligações do conteúdo ganham uma linha que se desenha
    da esquerda para a direita (em vez de mudarem de cor) */
-.mw-body-content a:not( .external ):not( .mw-file-description ),
+.mw-body-content a:not( .external ):not( .mw-file-description ):not( :where( #pfForm .addAboveButton, #pfForm .removeButton ) ),
 .catlinks a {
 	text-decoration: none;
 	background-image: linear-gradient( currentColor, currentColor );
@@ -132,7 +132,7 @@ body,
 	background-size: 0% 1.5px;
 	transition: background-size 0.25s ease;
 }
-.mw-body-content a:not( .external ):not( .mw-file-description ):hover,
+.mw-body-content a:not( .external ):not( .mw-file-description ):not( :where( #pfForm .addAboveButton, #pfForm .removeButton ) ):hover,
 .catlinks a:hover {
 	text-decoration: none;
 	background-size: 100% 1.5px;
