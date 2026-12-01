@@ -5041,3 +5041,285 @@ $( function () {
 		$infobox.closest( 'form' ).on( 'submit', copiar );
 	} );
 } );
+
+/* ---------------------------------------------------------------------
+   28. Página Momentos (Categoria:Grandes Momentos)
+   Lê a tabela Cargo GrandesMomentos (preenchida pela Predefinição:Grande
+   Momento) e mostra um cartão por momento, do mais recente para o mais
+   antigo, com filtros por tipo. Entram as páginas com a Predefinição:Grande
+   Momento e as páginas (jogos, épocas, jogadores…) marcadas com
+   a Predefinição:Ficha extra com momento=sim.
+   --------------------------------------------------------------------- */
+( function () {
+	'use strict';
+
+	var TIPOS = [ 'Jogo histórico', 'Conquista', 'Jogo dramático', 'Eleição', 'Gala', 'Outro' ];
+	var MESES = [ 'janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho',
+		'agosto', 'setembro', 'outubro', 'novembro', 'dezembro' ];
+
+	function el( tag, attrs, filhos ) {
+		var e = document.createElement( tag );
+		Object.keys( attrs || {} ).forEach( function ( k ) {
+			if ( k === 'text' ) {
+				e.textContent = attrs[ k ];
+			} else {
+				e.setAttribute( k, attrs[ k ] );
+			}
+		} );
+		( filhos || [] ).forEach( function ( f ) {
+			if ( f ) {
+				e.appendChild( f );
+			}
+		} );
+		return e;
+	}
+
+	// "2016-05-22" → "22 de maio de 2016"
+	function dataPorExtenso( d ) {
+		var p = /^(\d{4})-(\d{2})-(\d{2})/.exec( d || '' );
+		return p ? Number( p[ 3 ] ) + ' de ' + MESES[ Number( p[ 2 ] ) - 1 ] + ' de ' + p[ 1 ] : '';
+	}
+
+	function cartao( m ) {
+		var foto = el( 'div', { class: 'rb-momento__foto' } );
+		if ( m.foto ) {
+			foto.appendChild( el( 'img', {
+				src: mw.util.getUrl( 'Special:FilePath/' + m.foto, { width: 640 } ),
+				alt: '',
+				loading: 'lazy'
+			} ) );
+		}
+		var data = [ dataPorExtenso( m.data ), m.modalidade ].filter( Boolean ).join( ' · ' );
+		return el( 'a', { class: 'rb-momento', href: mw.util.getUrl( m.pagina ) }, [
+			foto,
+			el( 'div', { class: 'rb-momento__corpo' }, [
+				el( 'span', { class: 'rb-pp-rotulo', text: m.tipo || 'Grande momento' } ),
+				el( 'h3', { class: 'rb-momento__titulo', text: m.titulo || m.pagina } ),
+				data ? el( 'span', { class: 'rb-momento__data', text: data } ) : null,
+				m.resumo ? el( 'p', { class: 'rb-momento__resumo', text: m.resumo } ) : null
+			] )
+		] );
+	}
+
+	function criar( caixa ) {
+		var estado = { tipo: '' };
+		var filtros = el( 'div', { class: 'rb-jog-filtros rb-figuras-filtros' } );
+		var contagem = el( 'p', { class: 'rb-pesq-total' } );
+		var grelha = el( 'div', { class: 'rb-momentos-grelha' } );
+		var momentos = [];
+
+		caixa.appendChild( el( 'div', { class: 'rb-figuras-barra rb-figuras-barra--segunda' }, [ filtros, contagem ] ) );
+		caixa.appendChild( grelha );
+
+		function mostrar() {
+			filtros.querySelectorAll( 'button' ).forEach( function ( b ) {
+				b.setAttribute( 'aria-pressed', b.dataset.tipo === estado.tipo ? 'true' : 'false' );
+			} );
+			var lista = momentos.filter( function ( m ) {
+				return !estado.tipo || m.tipo === estado.tipo;
+			} );
+			grelha.textContent = '';
+			contagem.textContent = lista.length === 1 ? '1 momento' : lista.length + ' momentos';
+			if ( !lista.length ) {
+				grelha.appendChild( el( 'p', {
+					class: 'rb-momentos-vazio',
+					text: momentos.length ? 'Ainda não há momentos deste tipo.' : 'Ainda não há momentos registados.'
+				} ) );
+				return;
+			}
+			lista.forEach( function ( m ) {
+				grelha.appendChild( cartao( m ) );
+			} );
+		}
+
+		[ '' ].concat( TIPOS ).forEach( function ( t ) {
+			var b = el( 'button', { type: 'button', class: 'rb-filtro', 'data-tipo': t, text: t || 'Todos' } );
+			b.addEventListener( 'click', function () {
+				estado.tipo = t;
+				mostrar();
+			} );
+			filtros.appendChild( b );
+		} );
+
+		new mw.Api().get( {
+			action: 'cargoquery',
+			tables: 'GrandesMomentos',
+			fields: '_pageName=pagina,titulo,data,tipo,modalidade,foto,resumo',
+			order_by: 'data DESC',
+			limit: 500
+		} ).then( function ( r ) {
+			momentos = ( r.cargoquery || [] ).map( function ( x ) {
+				return x.title;
+			} );
+		}, function () {
+			momentos = [];   // tabela ainda sem dados: mostra só o aviso
+		} ).always( mostrar );
+	}
+
+	mw.loader.using( [ 'mediawiki.api', 'mediawiki.util' ] ).then( function () {
+		$( function () {
+			var caixa = document.querySelector( '.rb-momentos-lista' );
+			if ( caixa ) {
+				criar( caixa );
+			}
+		} );
+	} );
+}() );
+
+/* ---------------------------------------------------------------------
+   29. O Clube: carrossel das modalidades
+   Vai buscar os cartões da página Modalidades (Categoria:Modalidades do SC
+   Braga), por isso mudar uma imagem ou juntar uma modalidade nessa página
+   chega também aqui. Funciona como o carrossel das figuras da Página
+   Principal: quatro cartões de cada vez, anda sozinho, tem setas dos lados
+   e arrasta-se com o rato. A ligação "Ver todas as modalidades" passa para
+   o cabeçalho da caixa.
+   --------------------------------------------------------------------- */
+( function () {
+	'use strict';
+
+	var PAGINA_MODALIDADES = 'Categoria:Modalidades do SC Braga';
+	var INTERVALO = 6000;   // milissegundos entre cada avanço automático
+	var SETA_ESQ = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="m15 18-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>';
+	var SETA_DIR = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="m9 18 6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>';
+
+	function montar( caixa, cartoes ) {
+		var faixa = document.createElement( 'div' );
+		faixa.className = 'rb-clube-carrossel__faixa';
+		cartoes.forEach( function ( c ) {
+			faixa.appendChild( c );
+		} );
+		caixa.textContent = '';
+		caixa.classList.add( 'rb-pp-carrossel' );
+		caixa.appendChild( faixa );
+
+		// uma "página" para o lado; no fim volta ao início (e ao contrário)
+		function avancar( sentido ) {
+			var fim = faixa.scrollLeft + faixa.clientWidth >= faixa.scrollWidth - 4;
+			var inicio = faixa.scrollLeft <= 4;
+			if ( sentido > 0 && fim ) {
+				faixa.scrollTo( { left: 0, behavior: 'smooth' } );
+			} else if ( sentido < 0 && inicio ) {
+				faixa.scrollTo( { left: faixa.scrollWidth, behavior: 'smooth' } );
+			} else {
+				faixa.scrollBy( { left: sentido * faixa.clientWidth, behavior: 'smooth' } );
+			}
+		}
+
+		// anda sozinho (para enquanto o rato está por cima ou o separador está escondido)
+		var relogio = null;
+		function reiniciar() {
+			clearInterval( relogio );
+			relogio = setInterval( function () {
+				if ( !caixa.matches( ':hover' ) && !document.hidden ) {
+					avancar( 1 );
+				}
+			}, INTERVALO );
+		}
+
+		[ [ -1, 'Modalidades anteriores', SETA_ESQ, 'rb-pp-carrossel__seta--esq' ],
+			[ 1, 'Modalidades seguintes', SETA_DIR, 'rb-pp-carrossel__seta--dir' ] ].forEach( function ( s ) {
+			var b = document.createElement( 'button' );
+			b.type = 'button';
+			b.className = 'rb-pp-seta rb-pp-carrossel__seta ' + s[ 3 ];
+			b.setAttribute( 'aria-label', s[ 1 ] );
+			b.innerHTML = s[ 2 ];
+			b.addEventListener( 'click', function () {
+				avancar( s[ 0 ] );
+				reiniciar();
+			} );
+			caixa.appendChild( b );
+		} );
+		reiniciar();
+
+		// arrastar com o rato (no telemóvel o dedo já faz deslizar)
+		var arrasto = null;
+		faixa.addEventListener( 'pointerdown', function ( e ) {
+			if ( e.pointerType !== 'mouse' ) {
+				return;
+			}
+			arrasto = { x: e.clientX, inicio: faixa.scrollLeft, moveu: false };
+			faixa.classList.add( 'rb-clube-carrossel__faixa--a-arrastar' );
+		} );
+		window.addEventListener( 'pointermove', function ( e ) {
+			if ( arrasto ) {
+				var dx = e.clientX - arrasto.x;
+				if ( Math.abs( dx ) > 4 ) {
+					arrasto.moveu = true;
+				}
+				faixa.scrollLeft = arrasto.inicio - dx;
+			}
+		} );
+		window.addEventListener( 'pointerup', function () {
+			if ( arrasto ) {
+				var primeiro = faixa.querySelector( '.rb-pp-modbloco' );
+				var largura = primeiro ? primeiro.offsetWidth + 16 : faixa.clientWidth;
+				faixa.classList.remove( 'rb-clube-carrossel__faixa--a-arrastar' );
+				faixa.scrollTo( { left: Math.round( faixa.scrollLeft / largura ) * largura, behavior: 'smooth' } );
+				faixa.dataset.arrastou = arrasto.moveu ? 'sim' : '';
+				arrasto = null;
+				reiniciar();
+			}
+		} );
+		// um arrasto não abre a modalidade
+		faixa.addEventListener( 'click', function ( e ) {
+			if ( faixa.dataset.arrastou ) {
+				e.preventDefault();
+				faixa.dataset.arrastou = '';
+			}
+		}, true );
+		faixa.addEventListener( 'dragstart', function ( e ) {
+			e.preventDefault();
+		} );
+	}
+
+	function criar( caixa ) {
+		new mw.Api().get( {
+			action: 'parse',
+			page: PAGINA_MODALIDADES,
+			prop: 'text',
+			formatversion: 2
+		} ).then( function ( r ) {
+			var pagina = document.createElement( 'div' );
+			pagina.innerHTML = r.parse.text;
+			var cartoes = [].slice.call( pagina.querySelectorAll( '.rb-pp-modbloco' ) );
+			if ( !cartoes.length ) {
+				return;   // fica só a ligação escrita na página
+			}
+			var ver = caixa.querySelector( 'a' );
+			var cartao = caixa.closest( '.rb-jog-cartao' );
+			var cabecalho = cartao && cartao.querySelector( '.rb-jog-cartao__cabecalho' );
+			if ( ver && cabecalho ) {
+				ver.className = 'rb-clube-ver';
+				cabecalho.appendChild( ver );
+			}
+			montar( caixa, cartoes );
+		} );
+	}
+
+	mw.loader.using( [ 'mediawiki.api' ] ).then( function () {
+		$( function () {
+			var caixa = document.querySelector( '.rb-clube-carrossel' );
+			if ( caixa ) {
+				criar( caixa );
+			}
+		} );
+	} );
+}() );
+
+/* Formulário do jogador: a época de cada linha dos «Totais por época» é obrigatória.
+ * O campo é uma lista do Page Forms (como a das estatísticas), que não pode ser
+ * marcada como obrigatória em linhas repetidas; a verificação entra na validação
+ * do próprio Page Forms (hook pf.formValidation), com a mesma mensagem dos outros campos.
+ */
+mw.hook( 'pf.formValidation' ).add( function ( args ) {
+	$( '#pfForm .multipleTemplateList .multipleTemplateInstance input[name^="Total da época["][name$="[epoca]"]' ).each( function () {
+		var $campo = $( this );
+		if ( !$.trim( $campo.val() ) ) {
+			$campo.closest( '.comboboxSpan, .inputSpan' ).after(
+				$( '<div>' ).addClass( 'errorMessage' ).text( mw.message( 'pf_blank_error' ).exists() ? mw.msg( 'pf_blank_error' ) : 'não pode estar em branco' )
+			);
+			args.numErrors += 1;
+		}
+	} );
+} );
